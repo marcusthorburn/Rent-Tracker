@@ -1,0 +1,12 @@
+{
+  "name": "nz-rental-tracker",
+  "version": "1.0.0",
+  "description": "NZ Rental Property Income & Expense Tracker",
+  "main": "webhook-server.js",
+  "scripts": {
+    "start": "node webhook-server.js"
+  },
+  "engines": {
+    "node": ">=14"
+  }
+}
