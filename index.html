@@ -3,822 +3,612 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NZ Rental Tracker</title>
+<title>Rental Tracker NZ</title>
 <style>
 :root {
   --bg:    #09090e;
   --bg2:   #111118;
   --bg3:   #1a1a28;
   --bg4:   #22223a;
-  --border:#252535;
+  --bd:    #252535;
   --bd2:   #333348;
   --text:  #e0e0ef;
   --text2: #8080a0;
   --text3: #505068;
   --green: #00c87a;
   --blue:  #4d8fff;
-  --yellow:#ffaa00;
   --red:   #ff4455;
-  --r:     8px;
-  --font:  -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --yellow:#ffaa00;
+  --r: 8px;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.5;min-height:100vh}
-a{color:var(--blue);text-decoration:none}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; min-height: 100vh; }
 
 /* Layout */
-#shell{display:flex;min-height:100vh}
-#nav{width:220px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:100}
-#nav-logo{padding:20px 18px 16px;font-size:16px;font-weight:700;color:var(--text);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
-#nav-logo span{font-size:22px}
-#nav-links{flex:1;padding:8px 0;overflow-y:auto}
-.nav-item{display:flex;align-items:center;gap:10px;padding:10px 18px;cursor:pointer;border-radius:0;transition:background .15s;color:var(--text2);font-size:13.5px}
-.nav-item:hover{background:var(--bg3);color:var(--text)}
-.nav-item.active{background:var(--bg3);color:var(--green);border-right:2px solid var(--green)}
-.nav-item .icon{font-size:16px;width:20px;text-align:center}
-#nav-bottom{padding:12px 18px;border-top:1px solid var(--border);font-size:11px;color:var(--text3)}
-#main{margin-left:220px;flex:1;min-height:100vh}
-#topbar{padding:16px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--bg2);position:sticky;top:0;z-index:50}
-#topbar h1{font-size:18px;font-weight:600}
-#topbar-right{display:flex;gap:10px;align-items:center}
-#content{padding:28px;max-width:1200px}
+#nav { width: 200px; background: var(--bg2); border-right: 1px solid var(--bd); position: fixed; top: 0; left: 0; height: 100vh; display: flex; flex-direction: column; }
+#logo { padding: 20px 16px 16px; font-size: 15px; font-weight: 700; border-bottom: 1px solid var(--bd); display: flex; align-items: center; gap: 8px; }
+#logo span { font-size: 20px; }
+.nav-item { display: flex; align-items: center; gap: 9px; padding: 10px 16px; cursor: pointer; color: var(--text2); font-size: 13.5px; transition: all .15s; }
+.nav-item:hover { background: var(--bg3); color: var(--text); }
+.nav-item.active { background: var(--bg3); color: var(--green); border-right: 2px solid var(--green); }
+.nav-item .ic { font-size: 15px; width: 18px; text-align: center; }
+#nav-ver { margin-top: auto; padding: 12px 16px; font-size: 11px; color: var(--text3); border-top: 1px solid var(--bd); }
+#main { margin-left: 200px; }
+#topbar { padding: 14px 24px; border-bottom: 1px solid var(--bd); background: var(--bg2); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+#topbar h1 { font-size: 17px; font-weight: 600; }
+#content { padding: 24px; max-width: 1100px; }
 
-/* Cards */
-.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:20px}
-.card-sm{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px}
-.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px}
-.metric{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px}
-.metric-label{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
-.metric-value{font-size:26px;font-weight:700}
-.metric-value.green{color:var(--green)}
-.metric-value.red{color:var(--red)}
-.metric-value.blue{color:var(--blue)}
-.metric-value.yellow{color:var(--yellow)}
-.metric-sub{font-size:11px;color:var(--text2);margin-top:4px}
+/* Cards & Metrics */
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.metric { background: var(--bg2); border: 1px solid var(--bd); border-radius: var(--r); padding: 16px 18px; }
+.metric-label { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+.metric-value { font-size: 24px; font-weight: 700; }
+.metric-sub { font-size: 11px; color: var(--text2); margin-top: 3px; }
+.green { color: var(--green); }
+.red { color: var(--red); }
+.blue { color: var(--blue); }
+.yellow { color: var(--yellow); }
+.card { background: var(--bg2); border: 1px solid var(--bd); border-radius: var(--r); padding: 20px; margin-bottom: 20px; }
+.card-title { font-size: 14px; font-weight: 700; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:6px;border:none;cursor:pointer;font-size:13px;font-family:var(--font);font-weight:500;transition:all .15s;white-space:nowrap}
-.btn-primary{background:var(--green);color:#000}
-.btn-primary:hover{background:#00e88a}
-.btn-secondary{background:var(--bg3);color:var(--text);border:1px solid var(--border)}
-.btn-secondary:hover{background:var(--bg4)}
-.btn-danger{background:var(--red);color:#fff}
-.btn-danger:hover{background:#ff667a}
-.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border)}
-.btn-ghost:hover{color:var(--text);background:var(--bg3)}
-.btn-sm{padding:4px 10px;font-size:12px}
+.btn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px; border-radius: 6px; border: none; cursor: pointer; font-size: 13px; font-family: var(--font); font-weight: 500; transition: all .15s; white-space: nowrap; }
+.btn-primary { background: var(--green); color: #000; }
+.btn-primary:hover { background: #00e088; }
+.btn-secondary { background: var(--bg3); color: var(--text); border: 1px solid var(--bd); }
+.btn-secondary:hover { background: var(--bg4); }
+.btn-danger { background: var(--red); color: #fff; }
+.btn-ghost { background: transparent; color: var(--text2); border: 1px solid var(--bd); }
+.btn-ghost:hover { color: var(--text); background: var(--bg3); }
+.btn-sm { padding: 4px 9px; font-size: 12px; }
 
 /* Forms */
-.form-group{margin-bottom:16px}
-.form-label{display:block;font-size:12px;color:var(--text2);margin-bottom:6px;font-weight:500}
-.form-input,.form-select,.form-textarea{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:8px 12px;font-size:13px;font-family:var(--font);outline:none;transition:border .15s}
-.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--blue)}
-.form-input::placeholder{color:var(--text3)}
-.form-select option{background:var(--bg3)}
-.form-textarea{resize:vertical;min-height:80px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.form-group { margin-bottom: 14px; }
+.form-label { display: block; font-size: 12px; color: var(--text2); margin-bottom: 5px; font-weight: 500; }
+.form-input, .form-select, .form-textarea { width: 100%; background: var(--bg3); border: 1px solid var(--bd); color: var(--text); border-radius: 6px; padding: 8px 11px; font-size: 13px; font-family: var(--font); outline: none; }
+.form-input:focus, .form-select:focus { border-color: var(--blue); }
+.form-input::placeholder { color: var(--text3); }
+.form-select option { background: var(--bg3); }
+.form-textarea { resize: vertical; min-height: 70px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
 
 /* Tables */
-.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--border)}
-table{width:100%;border-collapse:collapse}
-th{background:var(--bg3);padding:10px 14px;text-align:left;font-size:11px;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border)}
-td{padding:11px 14px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
-tr:last-child td{border-bottom:none}
-tr:hover td{background:var(--bg3)}
-.tbl-empty{text-align:center;padding:40px;color:var(--text2)}
+.tbl-wrap { overflow-x: auto; border-radius: var(--r); border: 1px solid var(--bd); }
+table { width: 100%; border-collapse: collapse; }
+th { background: var(--bg3); padding: 9px 13px; text-align: left; font-size: 11px; color: var(--text2); font-weight: 600; text-transform: uppercase; letter-spacing: .4px; border-bottom: 1px solid var(--bd); }
+td { padding: 10px 13px; border-bottom: 1px solid var(--bd); font-size: 13px; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--bg3); }
+.empty-row { text-align: center; padding: 36px; color: var(--text2); }
 
 /* Badges */
-.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
-.badge-green{background:rgba(0,200,122,.15);color:var(--green)}
-.badge-red{background:rgba(255,68,85,.15);color:var(--red)}
-.badge-yellow{background:rgba(255,170,0,.15);color:var(--yellow)}
-.badge-blue{background:rgba(77,143,255,.15);color:var(--blue)}
-.badge-gray{background:var(--bg3);color:var(--text2)}
+.badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+.badge-green { background: rgba(0,200,122,.15); color: var(--green); }
+.badge-blue  { background: rgba(77,143,255,.15); color: var(--blue); }
+.badge-gray  { background: var(--bg3); color: var(--text2); }
+.badge-red   { background: rgba(255,68,85,.15); color: var(--red); }
 
 /* Modal */
-#modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;align-items:center;justify-content:center}
-#modal-overlay.open{display:flex}
-#modal{background:var(--bg2);border:1px solid var(--bd2);border-radius:12px;width:100%;max-width:540px;max-height:90vh;overflow-y:auto;padding:28px}
-.modal-title{font-size:17px;font-weight:700;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center}
-.modal-footer{display:flex;justify-content:flex-end;gap:10px;margin-top:24px;padding-top:16px;border-top:1px solid var(--border)}
+#modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.75); z-index: 200; align-items: center; justify-content: center; }
+#modal-overlay.open { display: flex; }
+#modal { background: var(--bg2); border: 1px solid var(--bd2); border-radius: 12px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; padding: 26px; }
+.modal-title { font-size: 16px; font-weight: 700; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; }
+.modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--bd); }
 
-/* Toast */
-#toasts{position:fixed;bottom:24px;right:24px;z-index:300;display:flex;flex-direction:column;gap:8px}
-.toast{background:var(--bg3);border:1px solid var(--bd2);border-radius:8px;padding:12px 16px;font-size:13px;min-width:280px;animation:slideIn .2s ease;display:flex;align-items:center;gap:10px}
-.toast.success{border-left:3px solid var(--green)}
-.toast.error{border-left:3px solid var(--red)}
-.toast.warning{border-left:3px solid var(--yellow)}
-@keyframes slideIn{from{transform:translateX(40px);opacity:0}to{transform:translateX(0);opacity:1}}
+/* Toasts */
+#toasts { position: fixed; bottom: 20px; right: 20px; z-index: 300; display: flex; flex-direction: column; gap: 8px; }
+.toast { background: var(--bg3); border: 1px solid var(--bd2); border-radius: 8px; padding: 11px 15px; font-size: 13px; min-width: 240px; display: flex; align-items: center; gap: 8px; animation: fadeIn .2s ease; }
+.toast.success { border-left: 3px solid var(--green); }
+.toast.error   { border-left: 3px solid var(--red); }
+.toast.info    { border-left: 3px solid var(--blue); }
+@keyframes fadeIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: none; } }
 
 /* Filters */
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
-.filters .form-input,.filters .form-select{width:auto;min-width:140px}
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+.filters .form-input, .filters .form-select { width: auto; }
+.section-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.section-hdr h2 { font-size: 15px; font-weight: 700; }
 
-/* Section header */
-.section-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.section-hdr h2{font-size:16px;font-weight:700}
+/* Tenant cards */
+.tenant-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.tcard { background: var(--bg2); border: 1px solid var(--bd); border-radius: var(--r); padding: 16px; transition: border-color .15s; }
+.tcard:hover { border-color: var(--bd2); }
+.tcard-name { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+.tcard-room { font-size: 12px; color: var(--text2); margin-bottom: 10px; }
+.tcard-info { font-size: 12px; color: var(--text2); line-height: 1.8; }
+.tcard-actions { display: flex; gap: 6px; margin-top: 12px; }
 
-/* Tenant card */
-.tenant-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.tenant-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:18px;transition:border-color .15s}
-.tenant-card:hover{border-color:var(--bd2)}
-.tenant-card.overdue{border-color:rgba(255,68,85,.4)}
-.tenant-name{font-size:15px;font-weight:700;margin-bottom:2px}
-.tenant-room{font-size:12px;color:var(--text2);margin-bottom:12px}
-.tenant-info{font-size:12px;color:var(--text2);display:flex;flex-direction:column;gap:4px}
-.tenant-actions{display:flex;gap:8px;margin-top:14px}
-.tenant-meta{display:flex;justify-content:space-between;align-items:start;margin-bottom:10px}
+/* Progress */
+.progress { height: 4px; background: var(--bg3); border-radius: 2px; overflow: hidden; margin-top: 6px; }
+.progress-fill { height: 100%; border-radius: 2px; }
 
-/* Alert item */
-.alert-item{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.alert-item.overdue{border-left:3px solid var(--red)}
-.alert-item.warning{border-left:3px solid var(--yellow)}
-.alert-left{flex:1}
-.alert-name{font-weight:600;margin-bottom:2px}
-.alert-detail{font-size:12px;color:var(--text2)}
-.alert-actions{display:flex;gap:8px;margin-left:16px}
+/* Expense category colors */
+.cat-rates       { background: rgba(77,143,255,.15); color: var(--blue); }
+.cat-insurance   { background: rgba(255,170,0,.15);  color: var(--yellow); }
+.cat-maintenance { background: rgba(255,68,85,.15);  color: var(--red); }
+.cat-mortgage    { background: rgba(0,200,122,.15);  color: var(--green); }
+.cat-power       { background: rgba(255,170,0,.15);  color: var(--yellow); }
+.cat-internet    { background: rgba(77,143,255,.15); color: var(--blue); }
+.cat-water       { background: rgba(77,143,255,.15); color: var(--blue); }
+.cat-other       { background: var(--bg3); color: var(--text2); }
 
-/* Progress bar */
-.progress-bar{height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;margin-top:8px}
-.progress-fill{height:100%;border-radius:2px;transition:width .3s}
-.progress-fill.green{background:var(--green)}
-.progress-fill.red{background:var(--red)}
-.progress-fill.yellow{background:var(--yellow)}
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
 
-/* Webhook panel */
-.webhook-panel{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:18px}
-.code-block{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:14px;font-family:'SF Mono',Monaco,monospace;font-size:12px;color:var(--text2);white-space:pre-wrap;word-break:break-all;line-height:1.6;position:relative}
-.code-copy{position:absolute;top:8px;right:8px}
+/* ── Bottom tab bar (mobile only) ── */
+#bottom-nav { display: none; }
 
-/* Help section */
-.help-step{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--border)}
-.help-step:last-child{border-bottom:none}
-.step-num{width:28px;height:28px;background:var(--green);color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
-.step-content h4{font-size:13px;font-weight:600;margin-bottom:4px}
-.step-content p{font-size:12px;color:var(--text2);line-height:1.6}
-
-/* SSE status */
-#sse-status{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2)}
-.sse-dot{width:7px;height:7px;border-radius:50%;background:var(--text3)}
-.sse-dot.connected{background:var(--green);box-shadow:0 0 6px var(--green)}
-.sse-dot.error{background:var(--red)}
-
-/* Overdue row */
-tr.overdue-row td{background:rgba(255,68,85,.06)}
-
-/* Settings grid */
-.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-@media(max-width:700px){.settings-grid{grid-template-columns:1fr}.form-row,.form-row-3{grid-template-columns:1fr}}
-
-/* Tabs */
-.tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:20px}
-.tab{padding:9px 18px;cursor:pointer;font-size:13px;color:var(--text2);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s}
-.tab.active{color:var(--green);border-bottom-color:var(--green)}
-.tab:hover{color:var(--text)}
-
-/* Scrollbar */
-::-webkit-scrollbar{width:6px;height:6px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
-
-/* Toggle */
-.toggle{position:relative;display:inline-block;width:38px;height:22px}
-.toggle input{opacity:0;width:0;height:0}
-.toggle-slider{position:absolute;cursor:pointer;inset:0;background:var(--bg4);border-radius:22px;transition:.2s}
-.toggle-slider:before{content:'';position:absolute;height:16px;width:16px;left:3px;bottom:3px;background:white;border-radius:50%;transition:.2s}
-input:checked+.toggle-slider{background:var(--green)}
-input:checked+.toggle-slider:before{transform:translateX(16px)}
-.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
-.toggle-row:last-child{border-bottom:none}
+@media (max-width: 700px) {
+  #nav { display: none; }
+  #main { margin-left: 0; padding-bottom: 70px; }
+  #topbar { padding: 12px 16px; }
+  #content { padding: 14px; }
+  .form-row, .form-row-3 { grid-template-columns: 1fr; }
+  .metrics { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .metric { padding: 12px 14px; }
+  .metric-value { font-size: 18px; }
+  /* Stack dashboard two-column grids */
+  #content > div[style*="grid-template-columns:1fr 1fr"] { display: flex !important; flex-direction: column !important; }
+  /* Tenant cards full width */
+  .tenant-grid { grid-template-columns: 1fr; }
+  /* Modal full screen on mobile */
+  #modal { max-width: 100%; max-height: 95vh; margin: 0 10px; border-radius: 12px 12px 0 0; position: fixed; bottom: 0; left: 0; right: 0; margin: 0; border-radius: 16px 16px 0 0; }
+  #modal-overlay { align-items: flex-end; }
+  /* Tables scroll */
+  .tbl-wrap { font-size: 12px; }
+  th, td { padding: 8px 10px; }
+  /* Buttons bigger touch targets */
+  .btn { padding: 9px 14px; font-size: 13px; }
+  .btn-sm { padding: 7px 11px; font-size: 12px; }
+  /* Topbar actions wrap */
+  #topbar-actions { display: flex; gap: 6px; }
+  /* Bottom nav */
+  #bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--bg2);
+    border-top: 1px solid var(--bd);
+    z-index: 100;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bnav-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    padding: 10px 4px 8px; cursor: pointer; color: var(--text2);
+    font-size: 10px; gap: 3px; transition: color .15s;
+  }
+  .bnav-item .bic { font-size: 20px; }
+  .bnav-item.active { color: var(--green); }
+  /* Toast bottom offset on mobile */
+  #toasts { bottom: 80px; right: 12px; left: 12px; }
+  .toast { min-width: unset; }
+}
 </style>
 </head>
 <body>
 
-<div id="shell">
-  <nav id="nav">
-    <div id="nav-logo"><span>🏠</span>Rental Tracker</div>
-    <div id="nav-links">
-      <div class="nav-item active" data-view="dashboard"><span class="icon">📊</span>Dashboard</div>
-      <div class="nav-item" data-view="tenants"><span class="icon">👤</span>Tenants</div>
-      <div class="nav-item" data-view="payments"><span class="icon">💰</span>Payments</div>
-      <div class="nav-item" data-view="expenses"><span class="icon">📋</span>Expenses</div>
-      <div class="nav-item" data-view="alerts"><span class="icon">🔔</span>Alerts <span id="alert-badge" style="margin-left:auto;display:none"></span></div>
-      <div class="nav-item" data-view="webhook"><span class="icon">🔗</span>Webhook</div>
-      <div class="nav-item" data-view="settings"><span class="icon">⚙️</span>Settings</div>
-      <div class="nav-item" data-view="help"><span class="icon">❓</span>Help</div>
-    </div>
-    <div id="nav-bottom">NZD · v1.0</div>
-  </nav>
+<nav id="nav">
+  <div id="logo"><span>🏠</span>Rental Tracker</div>
+  <div class="nav-item active" data-view="dashboard"><span class="ic">📊</span>Dashboard</div>
+  <div class="nav-item" data-view="tenants"><span class="ic">👤</span>Tenants</div>
+  <div class="nav-item" data-view="payments"><span class="ic">💰</span>Income</div>
+  <div class="nav-item" data-view="expenses"><span class="ic">📋</span>Expenses</div>
+  <div id="nav-ver" style="cursor:pointer" onclick="saveCfg({});showSetup()" title="Change cloud storage settings">☁️ Storage settings</div>
+</nav>
 
-  <div id="main">
-    <div id="topbar">
-      <h1 id="page-title">Dashboard</h1>
-      <div id="topbar-right">
-        <div id="sse-status"><div class="sse-dot" id="sse-dot"></div><span id="sse-label">Webhook server offline</span></div>
-      </div>
-    </div>
-    <div id="content"></div>
-  </div>
+<!-- Mobile bottom tab bar -->
+<div id="bottom-nav">
+  <div class="bnav-item active" data-view="dashboard"><span class="bic">📊</span>Dashboard</div>
+  <div class="bnav-item" data-view="tenants"><span class="bic">👤</span>Tenants</div>
+  <div class="bnav-item" data-view="payments"><span class="bic">💰</span>Income</div>
+  <div class="bnav-item" data-view="expenses"><span class="bic">📋</span>Expenses</div>
 </div>
 
-<!-- Modal -->
+<div id="main">
+  <div id="topbar">
+    <h1 id="page-title">Dashboard</h1>
+    <div id="topbar-actions"></div>
+  </div>
+  <div id="content"></div>
+</div>
+
 <div id="modal-overlay">
-  <div id="modal">
-    <div id="modal-content"></div>
-  </div>
+  <div id="modal"><div id="modal-body"></div></div>
 </div>
-
-<!-- Toasts -->
 <div id="toasts"></div>
 
 <script>
-// ─── Utilities ────────────────────────────────────────────────────────────────
-const uuid=()=>crypto.randomUUID?crypto.randomUUID():(Math.random().toString(36).slice(2)+Date.now().toString(36));
-const nzd=v=>new Intl.NumberFormat('en-NZ',{style:'currency',currency:'NZD',minimumFractionDigits:2}).format(v||0);
-const fmtDate=d=>{if(!d)return'—';const dt=new Date(d+'T00:00:00');return dt.toLocaleDateString('en-NZ',{day:'numeric',month:'short',year:'numeric'})};
-const isoToday=()=>new Date().toISOString().slice(0,10);
-const el=id=>document.getElementById(id);
-const qs=(s,p=document)=>p.querySelector(s);
-const qsa=(s,p=document)=>p.querySelectorAll(s);
+// ── Utilities ──────────────────────────────────────────────────────────────────
+const uid = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
+const nzd = v => new Intl.NumberFormat('en-NZ', { style: 'currency', currency: 'NZD' }).format(v || 0);
+const fmtDate = d => { if (!d) return '—'; const dt = new Date(d + 'T00:00:00'); return dt.toLocaleDateString('en-NZ', { day: 'numeric', month: 'short', year: 'numeric' }); };
+const today = () => new Date().toISOString().slice(0, 10);
+const thisMonth = () => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}`; };
+const monthLabel = m => { if (!m) return ''; const [y, mo] = m.split('-'); return new Date(y, mo - 1).toLocaleDateString('en-NZ', { month: 'long', year: 'numeric' }); };
+const el = id => document.getElementById(id);
+const qs = (s, p = document) => p.querySelector(s);
+const qsa = (s, p = document) => p.querySelectorAll(s);
 
-// ─── State ────────────────────────────────────────────────────────────────────
-const STORE_KEY='nz_rental_tracker_v2';
-let S={
-  tenants:[],
-  payments:[],
-  expenses:[],
-  alerts:[],
-  settings:{
-    emailjsPublicKey:'',
-    emailjsServiceId:'',
-    emailjsTemplateId:'',
-    smsWebhookUrl:'',
-    webhookServerUrl:'http://localhost:3001',
-    pushEnabled:false,
-    alertGraceHours:24,
-    landlordEmail:'',
-    landlordPhone:''
-  }
-};
+// ── State ──────────────────────────────────────────────────────────────────────
+const KEY     = 'rental_tracker_v1';
+const CFG_KEY = 'rental_tracker_cfg';
+let S = { tenants: [], payments: [], expenses: [] };
 
-// Save: try server first, fall back to localStorage (works when opened as local file too)
-function save(){
-  const json=JSON.stringify(S);
-  if(window.location.protocol!=='file:'){
-    fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json'},body:json})
-      .catch(()=>localStorage.setItem(STORE_KEY,json));
-  }else{
-    localStorage.setItem(STORE_KEY,json);
-  }
-}
-async function load(){
-  if(window.location.protocol!=='file:'){
-    try{const r=await fetch('/api/data');if(r.ok){S=await r.json();return}}catch(e){}
-  }
-  try{const d=localStorage.getItem(STORE_KEY);if(d)S=JSON.parse(d)}catch(e){}
+// JSONBin config — stored separately so it survives data clears
+function getCfg() { try { return JSON.parse(localStorage.getItem(CFG_KEY)) || {}; } catch(e) { return {}; } }
+function saveCfg(cfg) { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); }
+function jsonbinHeaders() {
+  return { 'Content-Type': 'application/json', 'X-Master-Key': getCfg().apiKey || '', 'X-Bin-Versioning': 'false' };
 }
 
-// ─── Toast ────────────────────────────────────────────────────────────────────
-function toast(msg,type='success',dur=3500){
-  const t=document.createElement('div');
-  t.className=`toast ${type}`;
-  const icons={success:'✓',error:'✕',warning:'⚠'};
-  t.innerHTML=`<span style="font-size:16px">${icons[type]||'ℹ'}</span><span>${msg}</span>`;
+function save() {
+  const json = JSON.stringify(S);
+  const { apiKey, binId } = getCfg();
+  if (apiKey && binId) {
+    fetch(`https://api.jsonbin.io/v3/b/${binId}`, { method: 'PUT', headers: jsonbinHeaders(), body: json }).catch(() => {});
+  }
+  localStorage.setItem(KEY, json); // always keep local backup
+}
+
+async function load() {
+  const { apiKey, binId } = getCfg();
+  if (apiKey && binId) {
+    try {
+      const r = await fetch(`https://api.jsonbin.io/v3/b/${binId}/latest`, { headers: jsonbinHeaders() });
+      if (r.ok) { const d = await r.json(); S = d.record; return; }
+    } catch(e) {}
+  }
+  try { const d = localStorage.getItem(KEY); if (d) S = JSON.parse(d); } catch(e) {}
+}
+
+function isConfigured() { const c = getCfg(); return c.hasOwnProperty('binId'); } // true once setup run (even if skipped)
+
+function showSetup() {
+  el('content').innerHTML = `
+<div style="max-width:460px;margin:32px auto">
+  <div class="card">
+    <div style="font-size:32px;text-align:center;margin-bottom:10px">☁️</div>
+    <h2 style="text-align:center;margin-bottom:6px;font-size:16px">Connect Cloud Storage</h2>
+    <p style="color:var(--text2);font-size:13px;text-align:center;margin-bottom:18px">Free. Lets you and your partner share data from any device.</p>
+    <div style="background:var(--bg3);border-radius:8px;padding:14px;margin-bottom:18px;font-size:12px;color:var(--text2);line-height:2">
+      <strong style="color:var(--text)">2-minute setup:</strong><br>
+      1. Go to <a href="https://jsonbin.io" target="_blank" style="color:var(--blue)">jsonbin.io</a> → Sign up free<br>
+      2. Click <strong style="color:var(--text)">Create Bin</strong> → type <code style="color:var(--blue)">{}</code> → Save<br>
+      3. Copy the <strong style="color:var(--text)">Bin ID</strong> from the URL<br>
+      4. Account → <strong style="color:var(--text)">API Keys</strong> → copy your key<br>
+      5. Paste both below ↓
+    </div>
+    <div class="form-group"><label class="form-label">API Key</label>
+      <input class="form-input" id="setup-key" placeholder="$2a$10$..." style="font-family:monospace;font-size:12px">
+    </div>
+    <div class="form-group"><label class="form-label">Bin ID</label>
+      <input class="form-input" id="setup-bin" placeholder="64a3f8..." style="font-family:monospace;font-size:12px">
+    </div>
+    <button class="btn btn-primary" style="width:100%;margin-bottom:8px" onclick="testAndSaveSetup()">Connect & Start</button>
+    <button class="btn btn-ghost" style="width:100%" onclick="skipSetup()">Skip — use this device only</button>
+  </div>
+</div>`;
+}
+
+async function testAndSaveSetup() {
+  const apiKey = el('setup-key').value.trim();
+  const binId  = el('setup-bin').value.trim();
+  if (!apiKey || !binId) { toast('Fill in both fields', 'error'); return; }
+  try {
+    const r = await fetch(`https://api.jsonbin.io/v3/b/${binId}/latest`, { headers: { 'X-Master-Key': apiKey } });
+    if (!r.ok) throw new Error();
+    saveCfg({ apiKey, binId });
+    toast('Connected!');
+    await load();
+    render();
+  } catch(e) { toast('Could not connect — check your key and Bin ID', 'error'); }
+}
+
+function skipSetup() { saveCfg({ apiKey: '', binId: '' }); render(); }
+
+// ── Toast ──────────────────────────────────────────────────────────────────────
+function toast(msg, type = 'success') {
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<span>${type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ'}</span><span>${msg}</span>`;
   el('toasts').appendChild(t);
-  setTimeout(()=>t.remove(),dur);
+  setTimeout(() => t.remove(), 3000);
 }
 
-// ─── Modal ────────────────────────────────────────────────────────────────────
-function openModal(html,onSubmit){
-  el('modal-content').innerHTML=html;
+// ── Modal ──────────────────────────────────────────────────────────────────────
+function openModal(html, onSubmit) {
+  el('modal-body').innerHTML = html;
   el('modal-overlay').classList.add('open');
-  if(onSubmit){
-    const form=qs('form',el('modal'));
-    if(form)form.onsubmit=e=>{e.preventDefault();onSubmit(new FormData(form))};
+  if (onSubmit) {
+    const f = qs('form', el('modal'));
+    if (f) f.onsubmit = e => { e.preventDefault(); onSubmit(new FormData(f)); };
   }
-  qs('[data-close]',el('modal-overlay'))?.addEventListener('click',closeModal);
+  qs('[data-close]', el('modal'))?.addEventListener('click', closeModal);
 }
-function closeModal(){el('modal-overlay').classList.remove('open')}
-el('modal-overlay').addEventListener('click',e=>{if(e.target===el('modal-overlay'))closeModal()});
+function closeModal() { el('modal-overlay').classList.remove('open'); }
+el('modal-overlay').addEventListener('click', e => { if (e.target === el('modal-overlay')) closeModal(); });
 
-// ─── Router ───────────────────────────────────────────────────────────────────
-let currentView='dashboard';
-const TITLES={dashboard:'Dashboard',tenants:'Tenants',payments:'Payments Ledger',expenses:'Expense Ledger',alerts:'Alerts',webhook:'Webhook',settings:'Settings',help:'Help'};
+// ── Router ─────────────────────────────────────────────────────────────────────
+let view = 'dashboard';
+const titles = { dashboard: 'Dashboard', tenants: 'Tenants', payments: 'Income', expenses: 'Expenses' };
 
-function navigate(view){
-  currentView=view;
-  el('page-title').textContent=TITLES[view]||view;
-  qsa('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.view===view));
+function navigate(v) {
+  view = v;
+  el('page-title').textContent = titles[v] || v;
+  qsa('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === v));
+  qsa('.bnav-item').forEach(n => n.classList.toggle('active', n.dataset.view === v));
   render();
 }
+qsa('.nav-item').forEach(n => n.addEventListener('click', () => navigate(n.dataset.view)));
+qsa('.bnav-item').forEach(n => n.addEventListener('click', () => navigate(n.dataset.view)));
 
-qsa('.nav-item').forEach(n=>n.addEventListener('click',()=>navigate(n.dataset.view)));
-
-function render(){
-  const views={dashboard:renderDashboard,tenants:renderTenants,payments:renderPayments,expenses:renderExpenses,alerts:renderAlerts,webhook:renderWebhook,settings:renderSettings,help:renderHelp};
-  (views[currentView]||renderDashboard)();
-  checkAlerts();
-  updateAlertBadge();
+function render() {
+  ({ dashboard: renderDashboard, tenants: renderTenants, payments: renderPayments, expenses: renderExpenses }[view] || renderDashboard)();
 }
 
-// ─── Alert Badge ──────────────────────────────────────────────────────────────
-function updateAlertBadge(){
-  const overdue=S.alerts.filter(a=>a.status==='pending').length;
-  const b=el('alert-badge');
-  if(overdue>0){
-    b.style.display='inline-flex';
-    b.innerHTML=`<span class="badge badge-red">${overdue}</span>`;
-  }else{b.style.display='none'}
-}
+// ── Dashboard ──────────────────────────────────────────────────────────────────
+function renderDashboard() {
+  el('topbar-actions').innerHTML = '';
+  const m = thisMonth();
+  const pays = S.payments;
+  const exps = S.expenses;
 
-// ─── Late Payment Detection ───────────────────────────────────────────────────
-function checkAlerts(){
-  const today=new Date();
-  S.tenants.filter(t=>t.active).forEach(tenant=>{
-    const dueDates=getRecentDueDates(tenant,30);
-    dueDates.forEach(dueDate=>{
-      const due=new Date(dueDate+'T00:00:00');
-      const graceMs=(S.settings.alertGraceHours||24)*3600000;
-      if(Date.now()-due.getTime()<graceMs)return; // within grace period
-      const paid=S.payments.some(p=>p.tenantId===tenant.id&&Math.abs(new Date(p.date+'T00:00:00')-due)<4*86400000&&p.amount>0);
-      if(!paid){
-        const existing=S.alerts.find(a=>a.tenantId===tenant.id&&a.dueDate===dueDate);
-        if(!existing){
-          S.alerts.push({id:uuid(),tenantId:tenant.id,tenantName:tenant.name,room:tenant.room,amount:tenant.weeklyRent,dueDate,status:'pending',createdAt:isoToday()});
-          save();
-        }
-      }
-    });
-  });
-}
+  // This month
+  const mPays = pays.filter(p => p.date?.startsWith(m));
+  const mExps = exps.filter(e => e.date?.startsWith(m));
+  const mIncome = mPays.reduce((s, p) => s + p.amount, 0);
+  const mExpenses = mExps.reduce((s, e) => s + e.amount, 0);
+  const mProfit = mIncome - mExpenses;
 
-function getRecentDueDates(tenant,days){
-  const dates=[];
-  const today=new Date();
-  const start=new Date(tenant.startDate+'T00:00:00'||today);
-  for(let i=days;i>=0;i--){
-    const d=new Date(today);d.setDate(d.getDate()-i);
-    if(d<start)continue;
-    if(tenant.rentDueDayType==='weekly'){
-      if(d.getDay()===parseInt(tenant.rentDueDay))dates.push(d.toISOString().slice(0,10));
-    }else{
-      if(d.getDate()===parseInt(tenant.rentDueDay))dates.push(d.toISOString().slice(0,10));
-    }
-  }
-  return dates;
-}
+  // Year to date
+  const year = new Date().getFullYear();
+  const ytdPays = pays.filter(p => p.date?.startsWith(year));
+  const ytdExps = exps.filter(e => e.date?.startsWith(year));
+  const ytdIncome = ytdPays.reduce((s, p) => s + p.amount, 0);
+  const ytdExpenses = ytdExps.reduce((s, e) => s + e.amount, 0);
+  const ytdProfit = ytdIncome - ytdExpenses;
 
-// ─── Alert Actions ────────────────────────────────────────────────────────────
-async function sendEmailAlert(alert){
-  if(!S.settings.emailjsPublicKey||!S.settings.emailjsServiceId||!S.settings.emailjsTemplateId){
-    const tenant=S.tenants.find(t=>t.id===alert.tenantId);
-    const subject=encodeURIComponent(`Rent Overdue — ${alert.tenantName}, Room ${alert.room}`);
-    const body=encodeURIComponent(`Dear ${alert.tenantName},\n\nYour rent of ${nzd(alert.amount)} was due on ${fmtDate(alert.dueDate)} and has not been received.\n\nPlease arrange payment as soon as possible.\n\nThanks`);
-    const email=tenant?.email||S.settings.landlordEmail;
-    window.open(`mailto:${email}?subject=${subject}&body=${body}`);
-    toast('Opened mailto link (configure EmailJS in Settings for automated sending)','warning');
-    return;
-  }
-  try{
-    await emailjs.send(S.settings.emailjsServiceId,S.settings.emailjsTemplateId,{
-      to_name:alert.tenantName,to_email:S.tenants.find(t=>t.id===alert.tenantId)?.email||'',
-      room:alert.room,amount:nzd(alert.amount),due_date:fmtDate(alert.dueDate)
-    });
-    toast(`Email sent to ${alert.tenantName}`,'success');
-    markAlertSent(alert.id);
-  }catch(e){toast('EmailJS error: '+e.text,'error')}
-}
+  // Expense breakdown this month by category
+  const cats = {};
+  mExps.forEach(e => { cats[e.category] = (cats[e.category] || 0) + e.amount; });
 
-async function sendSmsAlert(alert){
-  const url=S.settings.smsWebhookUrl;
-  if(!url){toast('Configure SMS webhook URL in Settings','warning');return}
-  try{
-    await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      to:S.tenants.find(t=>t.id===alert.tenantId)?.phone||'',
-      message:`Rent overdue — ${alert.tenantName}, Room ${alert.room}, ${nzd(alert.amount)} due ${fmtDate(alert.dueDate)}`
-    })});
-    toast(`SMS alert sent for ${alert.tenantName}`,'success');
-    markAlertSent(alert.id);
-  }catch(e){toast('SMS webhook error','error')}
-}
+  // Per-tenant income this month (expected ~4.33 weeks)
+  const activeTenants = S.tenants.filter(t => t.active !== false);
 
-function sendPushAlert(alert){
-  if(!('Notification'in window)){toast('Browser notifications not supported','error');return}
-  Notification.requestPermission().then(p=>{
-    if(p==='granted'){
-      new Notification(`Rent Overdue — ${alert.tenantName}`,{
-        body:`Room ${alert.room} · ${nzd(alert.amount)} due ${fmtDate(alert.dueDate)}`,
-        icon:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🏠</text></svg>'
-      });
-      toast('Push notification sent','success');
-    }else toast('Notification permission denied','warning');
-  });
-}
-
-function markAlertSent(id){
-  const a=S.alerts.find(x=>x.id===id);
-  if(a)a.status='sent';
-  save();render();
-}
-function dismissAlert(id){
-  const a=S.alerts.find(x=>x.id===id);
-  if(a)a.status='dismissed';
-  save();render();
-}
-
-// ─── Webhook Processing ───────────────────────────────────────────────────────
-function processWebhookPayload(payload){
-  const {reference,date,method}=payload;
-  const ref=(reference||'').toLowerCase();
-  let matched=null;
-  for(const t of S.tenants){
-    if(ref.includes(t.name.toLowerCase())||ref.includes(`room ${t.room.toLowerCase()}`)||ref.includes(`rm${t.room.toLowerCase()}`)||ref.includes(t.room.toLowerCase())){
-      matched=t;break;
-    }
-  }
-  // If no amount in payload, fall back to tenant's weekly rent
-  const rawAmount=parseFloat(payload.amount);
-  const amount=(!payload.amount||isNaN(rawAmount))
-    ? (matched?.weeklyRent||null)
-    : rawAmount;
-  if(!amount){toast('No amount in payload and no matched tenant to infer rent from','error');return null}
-  const autoFilled=(!payload.amount||isNaN(rawAmount))&&matched;
-  const payment={
-    id:uuid(),
-    tenantId:matched?.id||null,
-    tenantName:matched?.name||'Unmatched',
-    room:matched?.room||'?',
-    amount,
-    date:date||isoToday(),
-    method:method||'bank_transfer',
-    reference:reference||'',
-    note:autoFilled?`Auto-logged via webhook (amount inferred from weekly rent)`:'Auto-logged via webhook',
-    source:'webhook',
-    webhookStatus:matched?'matched':'unmatched'
-  };
-  S.payments.unshift(payment);
-  // Dismiss relevant alert
-  if(matched){
-    const pending=S.alerts.filter(a=>a.tenantId===matched.id&&a.status==='pending');
-    pending.forEach(a=>a.status='dismissed');
-  }
-  save();
-  return payment;
-}
-
-// ─── SSE Connection ───────────────────────────────────────────────────────────
-let sse=null;
-function connectSSE(){
-  // Use relative URL when served from server, otherwise fall back to settings
-  const base=window.location.protocol==='file:'
-    ?(S.settings.webhookServerUrl||'http://localhost:3001')
-    :window.location.origin;
-  const url=base;
-  if(sse){sse.close()}
-  try{
-    sse=new EventSource(`${url}/events`);
-    sse.onopen=()=>setSseStatus('connected');
-    sse.onerror=()=>setSseStatus('error');
-    sse.onmessage=e=>{
-      try{const payload=JSON.parse(e.data);const p=processWebhookPayload(payload);if(p)toast(`Webhook: ${p.webhookStatus==='matched'?'✓ Matched':'⚠ Unmatched'} — ${nzd(p.amount)} from "${p.reference}"`,p.webhookStatus==='matched'?'success':'warning',5000);render()}catch(err){}
-    };
-  }catch(e){setSseStatus('error')}
-}
-function setSseStatus(s){
-  const dot=el('sse-dot'),label=el('sse-label');
-  if(s==='connected'){dot.className='sse-dot connected';label.textContent='Webhook connected'}
-  else if(s==='error'){dot.className='sse-dot error';label.textContent='Webhook offline'}
-  else{dot.className='sse-dot';label.textContent='Webhook server offline'}
-}
-
-// ─── Dashboard ────────────────────────────────────────────────────────────────
-function renderDashboard(){
-  const now=new Date();
-  const thisMonth=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-  const monthPay=S.payments.filter(p=>p.date?.startsWith(thisMonth));
-  const monthExp=S.expenses.filter(e=>e.date?.startsWith(thisMonth));
-  const totalRent=monthPay.reduce((s,p)=>s+p.amount,0);
-  const totalExp=monthExp.reduce((s,e)=>s+e.amount,0);
-  const netProfit=totalRent-totalExp;
-  const activeTenants=S.tenants.filter(t=>t.active);
-  const overdueAlerts=S.alerts.filter(a=>a.status==='pending');
-
-  // Per-tenant expected vs received this month
-  const tenantRows=activeTenants.map(t=>{
-    const weeksInMonth=4.33;
-    const expected=t.weeklyRent*weeksInMonth;
-    const received=monthPay.filter(p=>p.tenantId===t.id).reduce((s,p)=>s+p.amount,0);
-    const pct=Math.min(100,expected>0?(received/expected*100):0);
-    const isOverdue=overdueAlerts.some(a=>a.tenantId===t.id);
-    return {t,expected,received,pct,isOverdue};
-  });
-
-  const recentPay=S.payments.slice(0,5);
-  const recentExp=S.expenses.slice(0,5);
-
-  el('content').innerHTML=`
-<div class="metric-grid">
-  <div class="metric"><div class="metric-label">Rent Collected (this month)</div><div class="metric-value green">${nzd(totalRent)}</div></div>
-  <div class="metric"><div class="metric-label">Expenses (this month)</div><div class="metric-value red">${nzd(totalExp)}</div></div>
-  <div class="metric"><div class="metric-label">Net Profit (this month)</div><div class="metric-value ${netProfit>=0?'green':'red'}">${nzd(netProfit)}</div></div>
-  <div class="metric"><div class="metric-label">Active Tenants</div><div class="metric-value blue">${activeTenants.length}</div></div>
-  <div class="metric"><div class="metric-label">Overdue Payments</div><div class="metric-value ${overdueAlerts.length?'red yellow':''}">${overdueAlerts.length}</div><div class="metric-sub">${overdueAlerts.length?'Action required':'All clear'}</div></div>
+  el('content').innerHTML = `
+<div class="metrics">
+  <div class="metric"><div class="metric-label">Income — ${monthLabel(m)}</div><div class="metric-value green">${nzd(mIncome)}</div></div>
+  <div class="metric"><div class="metric-label">Expenses — ${monthLabel(m)}</div><div class="metric-value red">${nzd(mExpenses)}</div></div>
+  <div class="metric"><div class="metric-label">Net Profit — ${monthLabel(m)}</div><div class="metric-value ${mProfit >= 0 ? 'green' : 'red'}">${nzd(mProfit)}</div></div>
+  <div class="metric"><div class="metric-label">Income — ${year} YTD</div><div class="metric-value blue">${nzd(ytdIncome)}</div></div>
+  <div class="metric"><div class="metric-label">Expenses — ${year} YTD</div><div class="metric-value red">${nzd(ytdExpenses)}</div></div>
+  <div class="metric"><div class="metric-label">Net Profit — ${year} YTD</div><div class="metric-value ${ytdProfit >= 0 ? 'green' : 'red'}">${nzd(ytdProfit)}</div></div>
 </div>
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px">
   <div class="card">
-    <div class="section-hdr"><h2>Tenant Status — ${new Date().toLocaleDateString('en-NZ',{month:'long',year:'numeric'})}</h2></div>
-    ${tenantRows.length?tenantRows.map(({t,expected,received,pct,isOverdue})=>`
-      <div style="margin-bottom:14px;padding:12px;background:var(--bg3);border-radius:6px;border:1px solid ${isOverdue?'rgba(255,68,85,.3)':'var(--border)'}">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <div><span style="font-weight:600">${t.name}</span> <span class="badge badge-gray">Rm ${t.room}</span> ${isOverdue?'<span class="badge badge-red">OVERDUE</span>':''}</div>
+    <div class="card-title">Tenants — Income ${monthLabel(m)}</div>
+    ${activeTenants.length ? activeTenants.map(t => {
+      const received = mPays.filter(p => p.tenantId === t.id).reduce((s, p) => s + p.amount, 0);
+      const expected = t.weeklyRent * 4.33;
+      const pct = Math.min(100, expected > 0 ? (received / expected * 100) : 0);
+      return `<div style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+          <span style="font-weight:600">${t.name} <span style="color:var(--text2);font-size:11px">Rm ${t.room}</span></span>
           <span style="font-size:12px;color:var(--text2)">${nzd(received)} / ~${nzd(expected)}</span>
         </div>
-        <div class="progress-bar"><div class="progress-fill ${pct>=100?'green':pct>=70?'yellow':'red'}" style="width:${pct}%"></div></div>
-      </div>`).join(''):'<p style="color:var(--text2);font-size:13px">No active tenants yet.</p>'}
+        <div class="progress"><div class="progress-fill" style="width:${pct}%;background:${pct >= 100 ? 'var(--green)' : pct >= 60 ? 'var(--yellow)' : 'var(--red)'}"></div></div>
+      </div>`;
+    }).join('') : '<p style="color:var(--text2);font-size:13px">No tenants added yet.</p>'}
   </div>
 
   <div class="card">
-    <div class="section-hdr"><h2>Recent Payments</h2><button class="btn btn-ghost btn-sm" onclick="navigate('payments')">View all</button></div>
-    ${recentPay.length?`<div class="tbl-wrap"><table>
-      <tr><th>Tenant</th><th>Amount</th><th>Date</th><th>Status</th></tr>
-      ${recentPay.map(p=>`<tr><td>${p.tenantName}<br><span style="color:var(--text2);font-size:11px">Rm ${p.room}</span></td><td>${nzd(p.amount)}</td><td>${fmtDate(p.date)}</td><td>${p.source==='webhook'?`<span class="badge ${p.webhookStatus==='matched'?'badge-green':'badge-yellow'}">${p.webhookStatus}</span>`:'<span class="badge badge-gray">manual</span>'}</td></tr>`).join('')}
-    </table></div>`:'<p style="color:var(--text2);font-size:13px">No payments recorded yet.</p>'}
+    <div class="card-title">Expenses by Category — ${monthLabel(m)}</div>
+    ${Object.keys(cats).length ? Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([cat, amt]) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd)">
+        <span class="badge cat-${cat}">${cat.charAt(0).toUpperCase()+cat.slice(1)}</span>
+        <span style="font-weight:600">${nzd(amt)}</span>
+      </div>`).join('') : '<p style="color:var(--text2);font-size:13px">No expenses this month.</p>'}
+    ${Object.keys(cats).length ? `<div style="display:flex;justify-content:space-between;margin-top:10px;font-weight:700"><span>Total</span><span class="red">${nzd(mExpenses)}</span></div>` : ''}
   </div>
 </div>
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
   <div class="card">
-    <div class="section-hdr"><h2>Recent Expenses</h2><button class="btn btn-ghost btn-sm" onclick="navigate('expenses')">View all</button></div>
-    ${recentExp.length?`<div class="tbl-wrap"><table>
-      <tr><th>Category</th><th>Description</th><th>Amount</th><th>Date</th></tr>
-      ${recentExp.map(e=>`<tr><td><span class="badge badge-blue">${e.category}</span></td><td>${e.description}</td><td>${nzd(e.amount)}</td><td>${fmtDate(e.date)}</td></tr>`).join('')}
-    </table></div>`:'<p style="color:var(--text2);font-size:13px">No expenses recorded yet.</p>'}
+    <div class="card-title">Recent Income <button class="btn btn-ghost btn-sm" onclick="navigate('payments')">View all</button></div>
+    ${pays.slice(0, 5).length ? `<div class="tbl-wrap"><table>
+      <tr><th>Date</th><th>Tenant</th><th>Amount</th></tr>
+      ${pays.slice(0,5).map(p=>`<tr><td>${fmtDate(p.date)}</td><td>${p.tenantName||'—'}</td><td class="green" style="font-weight:600">${nzd(p.amount)}</td></tr>`).join('')}
+    </table></div>` : '<p style="color:var(--text2);font-size:13px">No payments logged yet.</p>'}
   </div>
-
-  ${overdueAlerts.length?`<div class="card">
-    <div class="section-hdr"><h2>⚠ Overdue Alerts</h2><button class="btn btn-ghost btn-sm" onclick="navigate('alerts')">View all</button></div>
-    ${overdueAlerts.slice(0,4).map(a=>`
-      <div class="alert-item overdue" style="margin-bottom:8px">
-        <div class="alert-left">
-          <div class="alert-name">${a.tenantName} — Rm ${a.room}</div>
-          <div class="alert-detail">${nzd(a.amount)} due ${fmtDate(a.dueDate)}</div>
-        </div>
-        <button class="btn btn-secondary btn-sm" onclick="navigate('alerts')">View</button>
-      </div>`).join('')}
-  </div>`:`<div class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:120px">
-    <div style="font-size:36px;margin-bottom:8px">✅</div>
-    <div style="color:var(--text2);font-size:13px">All rent payments up to date</div>
-  </div>`}
+  <div class="card">
+    <div class="card-title">Recent Expenses <button class="btn btn-ghost btn-sm" onclick="navigate('expenses')">View all</button></div>
+    ${exps.slice(0, 5).length ? `<div class="tbl-wrap"><table>
+      <tr><th>Date</th><th>Description</th><th>Amount</th></tr>
+      ${exps.slice(0,5).map(e=>`<tr><td>${fmtDate(e.date)}</td><td>${e.description}</td><td class="red" style="font-weight:600">${nzd(e.amount)}</td></tr>`).join('')}
+    </table></div>` : '<p style="color:var(--text2);font-size:13px">No expenses logged yet.</p>'}
+  </div>
 </div>`;
 }
 
-// ─── Tenants ──────────────────────────────────────────────────────────────────
-function renderTenants(){
-  const active=S.tenants.filter(t=>t.active);
-  const inactive=S.tenants.filter(t=>!t.active);
-  el('content').innerHTML=`
-<div class="section-hdr">
-  <h2>${active.length} Active Tenant${active.length!==1?'s':''}</h2>
-  <button class="btn btn-primary" onclick="openAddTenant()">+ Add Tenant</button>
-</div>
-<div class="tenant-grid" id="tenant-grid">
-${S.tenants.length?S.tenants.map(tenantCard).join(''):'<p style="color:var(--text2)">No tenants yet. Add your first tenant to get started.</p>'}
+// ── Tenants ────────────────────────────────────────────────────────────────────
+function renderTenants() {
+  el('topbar-actions').innerHTML = `<button class="btn btn-primary" onclick="openAddTenant()">+ Add Tenant</button>`;
+  el('content').innerHTML = `
+<div class="tenant-grid" id="tgrid">
+  ${S.tenants.length ? S.tenants.map(tenantCard).join('') : '<p style="color:var(--text2)">No tenants yet. Add your first tenant.</p>'}
 </div>`;
 }
 
-function tenantCard(t){
-  const isOverdue=S.alerts.some(a=>a.tenantId===t.id&&a.status==='pending');
-  const totalPaid=S.payments.filter(p=>p.tenantId===t.id).reduce((s,p)=>s+p.amount,0);
-  return `<div class="tenant-card${isOverdue?' overdue':''}${!t.active?' opacity-50':''}">
-    <div class="tenant-meta">
+function tenantCard(t) {
+  const totalPaid = S.payments.filter(p => p.tenantId === t.id).reduce((s, p) => s + p.amount, 0);
+  return `<div class="tcard">
+    <div style="display:flex;justify-content:space-between;align-items:start">
       <div>
-        <div class="tenant-name">${t.name}</div>
-        <div class="tenant-room">Room ${t.room}</div>
+        <div class="tcard-name">${t.name}</div>
+        <div class="tcard-room">Room ${t.room}</div>
       </div>
-      <div style="display:flex;gap:6px;flex-direction:column;align-items:flex-end">
-        ${isOverdue?'<span class="badge badge-red">OVERDUE</span>':''}
-        <span class="badge ${t.active?'badge-green':'badge-gray'}">${t.active?'Active':'Inactive'}</span>
-      </div>
+      <span class="badge ${t.active !== false ? 'badge-green' : 'badge-gray'}">${t.active !== false ? 'Active' : 'Inactive'}</span>
     </div>
-    <div class="tenant-info">
-      <span>💵 ${nzd(t.weeklyRent)} / week</span>
-      <span>📅 Due: ${t.rentDueDayType==='weekly'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][t.rentDueDay]+' (weekly)':'${t.rentDueDay} (monthly)'}</span>
-      ${t.email?`<span>✉ ${t.email}</span>`:''}
-      ${t.phone?`<span>📱 ${t.phone}</span>`:''}
-      <span>💰 Total paid: ${nzd(totalPaid)}</span>
+    <div class="tcard-info">
+      💵 ${nzd(t.weeklyRent)} / week<br>
+      ${t.email ? `✉ ${t.email}<br>` : ''}
+      ${t.phone ? `📱 ${t.phone}<br>` : ''}
+      💰 Total paid: ${nzd(totalPaid)}
     </div>
-    <div class="tenant-actions">
-      <button class="btn btn-primary btn-sm" onclick="quickLogPayment('${t.id}')">⚡ ${nzd(t.weeklyRent)}</button>
+    <div class="tcard-actions">
+      <button class="btn btn-primary btn-sm" onclick="addPaymentForTenant('${t.id}')">⚡ Log ${nzd(t.weeklyRent)}</button>
       <button class="btn btn-secondary btn-sm" onclick="openEditTenant('${t.id}')">Edit</button>
-      <button class="btn btn-ghost btn-sm" onclick="toggleTenant('${t.id}')">${t.active?'Deactivate':'Activate'}</button>
+      <button class="btn btn-ghost btn-sm" onclick="toggleActive('${t.id}')">${t.active !== false ? 'Deactivate' : 'Activate'}</button>
     </div>
   </div>`;
 }
 
-function openAddTenant(){
+function openAddTenant() {
   openModal(`
 <div class="modal-title">Add Tenant <button class="btn btn-ghost btn-sm" data-close>✕</button></div>
 <form>
   <div class="form-row">
-    <div class="form-group"><label class="form-label">Full Name *</label><input class="form-input" name="name" required placeholder="John Smith"></div>
-    <div class="form-group"><label class="form-label">Room Number *</label><input class="form-input" name="room" required placeholder="1, 2A, etc."></div>
+    <div class="form-group"><label class="form-label">Full Name *</label><input class="form-input" name="name" required placeholder="Jane Smith"></div>
+    <div class="form-group"><label class="form-label">Room *</label><input class="form-input" name="room" required placeholder="1"></div>
   </div>
   <div class="form-row">
-    <div class="form-group"><label class="form-label">Weekly Rent (NZD) *</label><input class="form-input" name="weeklyRent" type="number" min="0" step="0.01" required placeholder="250.00"></div>
-    <div class="form-group"><label class="form-label">Rent Due Day Type *</label>
-      <select class="form-select" name="rentDueDayType" onchange="updateDayInput(this)">
-        <option value="weekly">Weekly (day of week)</option>
-        <option value="monthly">Monthly (day of month)</option>
-      </select>
-    </div>
-  </div>
-  <div class="form-row">
-    <div class="form-group"><label class="form-label" id="day-label">Due Day (weekly) *</label>
-      <select class="form-select" name="rentDueDay" id="day-select">
-        <option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option>
-        <option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option>
-      </select>
-    </div>
-    <div class="form-group"><label class="form-label">Tenancy Start Date</label><input class="form-input" name="startDate" type="date" value="${isoToday()}"></div>
+    <div class="form-group"><label class="form-label">Weekly Rent (NZD) *</label><input class="form-input" name="weeklyRent" type="number" min="0" step="0.01" required placeholder="300.00"></div>
+    <div class="form-group"><label class="form-label">Move-in Date</label><input class="form-input" name="startDate" type="date" value="${today()}"></div>
   </div>
   <div class="form-row">
     <div class="form-group"><label class="form-label">Email</label><input class="form-input" name="email" type="email" placeholder="tenant@email.com"></div>
     <div class="form-group"><label class="form-label">Phone</label><input class="form-input" name="phone" placeholder="+64 21 000 0000"></div>
   </div>
+  <div class="form-group"><label class="form-label">Notes</label><textarea class="form-textarea" name="notes" placeholder="Any notes about this tenant..."></textarea></div>
   <div class="modal-footer">
     <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
     <button type="submit" class="btn btn-primary">Add Tenant</button>
   </div>
-</form>`,fd=>{
-    const t={id:uuid(),name:fd.get('name'),room:fd.get('room'),weeklyRent:parseFloat(fd.get('weeklyRent'))||0,
-      rentDueDayType:fd.get('rentDueDayType'),rentDueDay:parseInt(fd.get('rentDueDay')),
-      startDate:fd.get('startDate'),email:fd.get('email'),phone:fd.get('phone'),active:true};
-    S.tenants.push(t);save();closeModal();render();toast(`Tenant "${t.name}" added`);
+</form>`, fd => {
+    S.tenants.push({ id: uid(), name: fd.get('name'), room: fd.get('room'), weeklyRent: parseFloat(fd.get('weeklyRent')) || 0, startDate: fd.get('startDate'), email: fd.get('email'), phone: fd.get('phone'), notes: fd.get('notes'), active: true });
+    save(); closeModal(); render(); toast('Tenant added');
   });
 }
 
-function openEditTenant(id){
-  const t=S.tenants.find(x=>x.id===id);if(!t)return;
+function openEditTenant(id) {
+  const t = S.tenants.find(x => x.id === id); if (!t) return;
   openModal(`
 <div class="modal-title">Edit Tenant <button class="btn btn-ghost btn-sm" data-close>✕</button></div>
 <form>
   <div class="form-row">
     <div class="form-group"><label class="form-label">Full Name *</label><input class="form-input" name="name" value="${t.name}" required></div>
-    <div class="form-group"><label class="form-label">Room Number *</label><input class="form-input" name="room" value="${t.room}" required></div>
+    <div class="form-group"><label class="form-label">Room *</label><input class="form-input" name="room" value="${t.room}" required></div>
   </div>
   <div class="form-row">
-    <div class="form-group"><label class="form-label">Weekly Rent (NZD) *</label><input class="form-input" name="weeklyRent" type="number" min="0" step="0.01" value="${t.weeklyRent}" required></div>
-    <div class="form-group"><label class="form-label">Rent Due Day Type</label>
-      <select class="form-select" name="rentDueDayType" onchange="updateDayInput(this)">
-        <option value="weekly" ${t.rentDueDayType==='weekly'?'selected':''}>Weekly</option>
-        <option value="monthly" ${t.rentDueDayType==='monthly'?'selected':''}>Monthly</option>
-      </select>
-    </div>
+    <div class="form-group"><label class="form-label">Weekly Rent (NZD) *</label><input class="form-input" name="weeklyRent" type="number" value="${t.weeklyRent}" required></div>
+    <div class="form-group"><label class="form-label">Move-in Date</label><input class="form-input" name="startDate" type="date" value="${t.startDate || ''}"></div>
   </div>
   <div class="form-row">
-    <div class="form-group"><label class="form-label" id="day-label">Due Day</label>
-      ${t.rentDueDayType==='weekly'?`<select class="form-select" name="rentDueDay" id="day-select">
-        <option value="0" ${t.rentDueDay===0?'selected':''}>Sunday</option><option value="1" ${t.rentDueDay===1?'selected':''}>Monday</option>
-        <option value="2" ${t.rentDueDay===2?'selected':''}>Tuesday</option><option value="3" ${t.rentDueDay===3?'selected':''}>Wednesday</option>
-        <option value="4" ${t.rentDueDay===4?'selected':''}>Thursday</option><option value="5" ${t.rentDueDay===5?'selected':''}>Friday</option>
-        <option value="6" ${t.rentDueDay===6?'selected':''}>Saturday</option></select>`
-        :`<input class="form-input" name="rentDueDay" type="number" min="1" max="28" value="${t.rentDueDay}" id="day-select">`}
-    </div>
-    <div class="form-group"><label class="form-label">Start Date</label><input class="form-input" name="startDate" type="date" value="${t.startDate||''}"></div>
+    <div class="form-group"><label class="form-label">Email</label><input class="form-input" name="email" type="email" value="${t.email || ''}"></div>
+    <div class="form-group"><label class="form-label">Phone</label><input class="form-input" name="phone" value="${t.phone || ''}"></div>
   </div>
-  <div class="form-row">
-    <div class="form-group"><label class="form-label">Email</label><input class="form-input" name="email" type="email" value="${t.email||''}"></div>
-    <div class="form-group"><label class="form-label">Phone</label><input class="form-input" name="phone" value="${t.phone||''}"></div>
-  </div>
+  <div class="form-group"><label class="form-label">Notes</label><textarea class="form-textarea" name="notes">${t.notes || ''}</textarea></div>
   <div class="modal-footer">
     <button type="button" class="btn btn-danger btn-sm" onclick="deleteTenant('${id}')">Delete</button>
     <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
     <button type="submit" class="btn btn-primary">Save</button>
   </div>
-</form>`,fd=>{
-    Object.assign(t,{name:fd.get('name'),room:fd.get('room'),weeklyRent:parseFloat(fd.get('weeklyRent'))||0,
-      rentDueDayType:fd.get('rentDueDayType'),rentDueDay:parseInt(fd.get('rentDueDay')),
-      startDate:fd.get('startDate'),email:fd.get('email'),phone:fd.get('phone')});
-    save();closeModal();render();toast('Tenant updated');
+</form>`, fd => {
+    Object.assign(t, { name: fd.get('name'), room: fd.get('room'), weeklyRent: parseFloat(fd.get('weeklyRent')) || 0, startDate: fd.get('startDate'), email: fd.get('email'), phone: fd.get('phone'), notes: fd.get('notes') });
+    save(); closeModal(); render(); toast('Tenant updated');
   });
 }
 
-function updateDayInput(sel){
-  const isWeekly=sel.value==='weekly';
-  const lbl=document.getElementById('day-label');
-  const ds=document.getElementById('day-select');
-  if(lbl)lbl.textContent='Due Day '+(isWeekly?'(weekly)':'(monthly, 1-28)');
-  if(ds){
-    if(isWeekly){
-      ds.outerHTML=`<select class="form-select" name="rentDueDay" id="day-select">
-        <option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option>
-        <option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select>`;
-    }else{
-      ds.outerHTML=`<input class="form-input" name="rentDueDay" type="number" min="1" max="28" value="1" id="day-select" placeholder="1-28">`;
-    }
-  }
+function deleteTenant(id) {
+  if (!confirm('Delete this tenant? Their payment history will remain.')) return;
+  S.tenants = S.tenants.filter(t => t.id !== id);
+  save(); closeModal(); render(); toast('Tenant removed', 'info');
 }
 
-function toggleTenant(id){
-  const t=S.tenants.find(x=>x.id===id);if(!t)return;
-  t.active=!t.active;save();render();toast(`${t.name} ${t.active?'activated':'deactivated'}`);
+function toggleActive(id) {
+  const t = S.tenants.find(x => x.id === id); if (!t) return;
+  t.active = t.active === false ? true : false;
+  save(); render(); toast(t.active ? 'Tenant activated' : 'Tenant deactivated', 'info');
 }
 
-function deleteTenant(id){
-  if(!confirm('Delete tenant? This does NOT delete their payment history.'))return;
-  S.tenants=S.tenants.filter(t=>t.id!==id);
-  closeModal();save();render();toast('Tenant removed','warning');
+function addPaymentForTenant(id) {
+  navigate('payments');
+  setTimeout(() => openAddPayment(id), 30);
 }
 
-// ─── Payments ─────────────────────────────────────────────────────────────────
-function renderPayments(){
-  const months=[...new Set(S.payments.map(p=>p.date?.slice(0,7)))].sort().reverse();
-  const tenants=[...new Set(S.payments.map(p=>p.tenantName))];
-  el('content').innerHTML=`
-<div class="section-hdr">
-  <h2>Payment Ledger</h2>
-  <div style="display:flex;gap:8px">
-    <button class="btn btn-secondary" onclick="exportPaymentsCSV()">⬇ Export CSV</button>
-    <button class="btn btn-primary" onclick="openAddPayment()">+ Log Payment</button>
-  </div>
-</div>
+// ── Payments (Income) ──────────────────────────────────────────────────────────
+function renderPayments() {
+  el('topbar-actions').innerHTML = `
+    <button class="btn btn-secondary" onclick="exportCSV('payments')">⬇ CSV</button>
+    <button class="btn btn-primary" onclick="openAddPayment()">+ Log Payment</button>`;
+
+  const months = [...new Set(S.payments.map(p => p.date?.slice(0,7)))].filter(Boolean).sort().reverse();
+
+  el('content').innerHTML = `
 <div class="filters">
-  <select class="form-select" id="pay-month-filter" onchange="renderPayments()">
+  <select class="form-select" id="f-month" onchange="renderPaymentsTable()" style="min-width:160px">
     <option value="">All Months</option>
-    ${months.map(m=>`<option value="${m}">${monthLabel(m)}</option>`).join('')}
+    ${months.map(m => `<option value="${m}">${monthLabel(m)}</option>`).join('')}
   </select>
-  <select class="form-select" id="pay-tenant-filter" onchange="renderPayments()">
+  <select class="form-select" id="f-tenant" onchange="renderPaymentsTable()" style="min-width:160px">
     <option value="">All Tenants</option>
-    ${S.tenants.map(t=>`<option value="${t.id}">${t.name} (Rm ${t.room})</option>`).join('')}
+    ${S.tenants.map(t => `<option value="${t.id}">${t.name} — Rm ${t.room}</option>`).join('')}
   </select>
-  <select class="form-select" id="pay-src-filter" onchange="renderPayments()">
-    <option value="">All Sources</option>
-    <option value="manual">Manual</option>
-    <option value="webhook">Webhook</option>
-  </select>
-  <input class="form-input" id="pay-search" placeholder="Search reference..." oninput="renderPayments()" style="min-width:180px">
 </div>
-<div id="payments-table"></div>`;
+<div id="payments-body"></div>`;
   renderPaymentsTable();
 }
 
-function renderPaymentsTable(){
-  const mf=el('pay-month-filter')?.value;
-  const tf=el('pay-tenant-filter')?.value;
-  const sf=el('pay-src-filter')?.value;
-  const search=(el('pay-search')?.value||'').toLowerCase();
-  let pays=[...S.payments];
-  if(mf)pays=pays.filter(p=>p.date?.startsWith(mf));
-  if(tf)pays=pays.filter(p=>p.tenantId===tf);
-  if(sf)pays=pays.filter(p=>p.source===sf);
-  if(search)pays=pays.filter(p=>(p.reference||'').toLowerCase().includes(search)||(p.tenantName||'').toLowerCase().includes(search));
-  const total=pays.reduce((s,p)=>s+p.amount,0);
-  const tbl=el('payments-table');
-  if(!tbl)return;
-  tbl.innerHTML=`
-<p style="color:var(--text2);font-size:12px;margin-bottom:10px">${pays.length} records · Total: <strong style="color:var(--green)">${nzd(total)}</strong></p>
+function renderPaymentsTable() {
+  const mf = el('f-month')?.value;
+  const tf = el('f-tenant')?.value;
+  let rows = [...S.payments].sort((a, b) => b.date?.localeCompare(a.date));
+  if (mf) rows = rows.filter(p => p.date?.startsWith(mf));
+  if (tf) rows = rows.filter(p => p.tenantId === tf);
+  const total = rows.reduce((s, p) => s + p.amount, 0);
+  const b = el('payments-body'); if (!b) return;
+  b.innerHTML = `
+<p style="color:var(--text2);font-size:12px;margin-bottom:10px">${rows.length} records · Total: <strong class="green">${nzd(total)}</strong></p>
 <div class="tbl-wrap"><table>
-<thead><tr><th>Date</th><th>Tenant</th><th>Room</th><th>Amount</th><th>Method</th><th>Reference</th><th>Source</th><th>Note</th><th></th></tr></thead>
-<tbody>
-${pays.length?pays.map(p=>`<tr class="${p.webhookStatus==='unmatched'?'overdue-row':''}">
-  <td>${fmtDate(p.date)}</td>
-  <td style="font-weight:500">${p.tenantName}</td>
-  <td><span class="badge badge-gray">Rm ${p.room}</span></td>
-  <td style="color:var(--green);font-weight:600">${nzd(p.amount)}</td>
-  <td>${methodBadge(p.method)}</td>
-  <td style="color:var(--text2);font-size:12px;max-width:160px;overflow:hidden;text-overflow:ellipsis">${p.reference||'—'}</td>
-  <td>${p.source==='webhook'?`<span class="badge ${p.webhookStatus==='matched'?'badge-green':'badge-yellow'}">${p.webhookStatus||'webhook'}</span>`:'<span class="badge badge-gray">manual</span>'}</td>
-  <td style="color:var(--text2);font-size:12px">${p.note||'—'}</td>
-  <td><button class="btn btn-ghost btn-sm" onclick="deletePayment('${p.id}')">✕</button></td>
-</tr>`).join(''):`<tr><td colspan="9" class="tbl-empty">No payments match the current filters.</td></tr>`}
-</tbody></table></div>`;
+  <thead><tr><th>Date</th><th>Tenant</th><th>Room</th><th>Amount</th><th>Method</th><th>Note</th><th></th></tr></thead>
+  <tbody>${rows.length ? rows.map(p => `<tr>
+    <td>${fmtDate(p.date)}</td>
+    <td style="font-weight:500">${p.tenantName || '—'}</td>
+    <td><span class="badge badge-gray">Rm ${p.room || '?'}</span></td>
+    <td style="color:var(--green);font-weight:700">${nzd(p.amount)}</td>
+    <td><span class="badge badge-gray">${methodLabel(p.method)}</span></td>
+    <td style="color:var(--text2);font-size:12px">${p.note || '—'}</td>
+    <td><button class="btn btn-ghost btn-sm" onclick="editPayment('${p.id}')">Edit</button> <button class="btn btn-ghost btn-sm" onclick="deletePayment('${p.id}')">✕</button></td>
+  </tr>`).join('') : `<tr><td colspan="7" class="empty-row">No payments yet. Click "+ Log Payment" to add one.</td></tr>`}
+  </tbody>
+</table></div>`;
 }
 
-function methodBadge(m){
-  const map={bank_transfer:'Bank',cash:'Cash',online:'Online',other:'Other'};
-  return `<span class="badge badge-gray">${map[m]||m||'—'}</span>`;
-}
-function monthLabel(m){if(!m)return'';const [y,mo]=m.split('-');return new Date(y,mo-1).toLocaleDateString('en-NZ',{month:'long',year:'numeric'})}
+const methodLabel = m => ({ bank_transfer: 'Bank', cash: 'Cash', online: 'Online', other: 'Other' }[m] || m || '—');
 
-function openAddPayment(tenantId){
+function openAddPayment(presetTenantId) {
   openModal(`
 <div class="modal-title">Log Payment <button class="btn btn-ghost btn-sm" data-close>✕</button></div>
 <form>
   <div class="form-row">
     <div class="form-group"><label class="form-label">Tenant *</label>
-      <select class="form-select" name="tenantId" required onchange="prefillRent(this)">
+      <select class="form-select" name="tenantId" required onchange="prefillAmount(this)">
         <option value="">Select tenant...</option>
-        ${S.tenants.filter(t=>t.active).map(t=>`<option value="${t.id}" data-rent="${t.weeklyRent}" ${t.id===tenantId?'selected':''}>${t.name} — Rm ${t.room} (${nzd(t.weeklyRent)}/wk)</option>`).join('')}
-        <option value="__unmatched">Unmatched / Unknown</option>
+        ${S.tenants.filter(t => t.active !== false).map(t => `<option value="${t.id}" data-rent="${t.weeklyRent}" ${t.id === presetTenantId ? 'selected' : ''}>${t.name} — Rm ${t.room} (${nzd(t.weeklyRent)}/wk)</option>`).join('')}
+        <option value="other">Other / One-off</option>
       </select>
     </div>
-    <div class="form-group"><label class="form-label">Amount (NZD) *</label><input class="form-input" id="pay-amount-input" name="amount" type="number" min="0" step="0.01" required placeholder="Auto-fills from weekly rent" value="${tenantId?S.tenants.find(t=>t.id===tenantId)?.weeklyRent||'':''}" ></div>
+    <div class="form-group"><label class="form-label">Amount (NZD) *</label>
+      <input class="form-input" name="amount" id="pay-amt" type="number" min="0" step="0.01" required placeholder="Auto-fills from weekly rent"
+        value="${presetTenantId ? (S.tenants.find(t => t.id === presetTenantId)?.weeklyRent || '') : ''}">
+    </div>
   </div>
   <div class="form-row">
-    <div class="form-group"><label class="form-label">Date *</label><input class="form-input" name="date" type="date" value="${isoToday()}" required></div>
-    <div class="form-group"><label class="form-label">Payment Method</label>
+    <div class="form-group"><label class="form-label">Date *</label><input class="form-input" name="date" type="date" value="${today()}" required></div>
+    <div class="form-group"><label class="form-label">Method</label>
       <select class="form-select" name="method">
         <option value="bank_transfer">Bank Transfer</option>
         <option value="cash">Cash</option>
@@ -827,535 +617,184 @@ function openAddPayment(tenantId){
       </select>
     </div>
   </div>
-  <div class="form-group"><label class="form-label">Reference / Description</label><input class="form-input" name="reference" placeholder="e.g. Room 2 June rent"></div>
-  <div class="form-group"><label class="form-label">Note</label><input class="form-input" name="note" placeholder="Optional note"></div>
+  <div class="form-group"><label class="form-label">Note</label><input class="form-input" name="note" placeholder="e.g. Week ending 10 Aug"></div>
   <div class="modal-footer">
     <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
     <button type="submit" class="btn btn-primary">Log Payment</button>
   </div>
-</form>`,fd=>{
-    const tid=fd.get('tenantId');
-    const tenant=tid!=='__unmatched'?S.tenants.find(t=>t.id===tid):null;
-    const p={id:uuid(),tenantId:tenant?.id||null,tenantName:tenant?.name||'Unmatched',room:tenant?.room||'?',
-      amount:parseFloat(fd.get('amount'))||0,date:fd.get('date'),method:fd.get('method'),
-      reference:fd.get('reference'),note:fd.get('note'),source:'manual',webhookStatus:null};
-    S.payments.unshift(p);
-    if(tenant){
-      const pending=S.alerts.filter(a=>a.tenantId===tenant.id&&a.status==='pending');
-      pending.forEach(a=>a.status='dismissed');
-    }
-    save();closeModal();render();toast(`Payment of ${nzd(p.amount)} logged`);
+</form>`, fd => {
+    const tid = fd.get('tenantId');
+    const tenant = S.tenants.find(t => t.id === tid);
+    S.payments.unshift({ id: uid(), tenantId: tenant?.id || null, tenantName: tenant?.name || 'Other', room: tenant?.room || '—', amount: parseFloat(fd.get('amount')) || 0, date: fd.get('date'), method: fd.get('method'), note: fd.get('note') });
+    save(); closeModal(); render(); toast('Payment logged');
   });
 }
 
-function prefillRent(sel){
-  const opt=sel.options[sel.selectedIndex];
-  const rent=opt?.dataset?.rent;
-  const inp=document.getElementById('pay-amount-input');
-  if(inp&&rent)inp.value=rent;
+function prefillAmount(sel) {
+  const rent = sel.options[sel.selectedIndex]?.dataset?.rent;
+  const inp = el('pay-amt');
+  if (inp && rent) inp.value = rent;
 }
 
-function logPaymentForTenant(id){navigate('payments');setTimeout(()=>openAddPayment(id),50)}
-
-function quickLogPayment(id){
-  const t=S.tenants.find(x=>x.id===id);if(!t)return;
-  if(!confirm(`Log ${nzd(t.weeklyRent)} rent payment for ${t.name} (Room ${t.room}) today?`))return;
-  const p={id:uuid(),tenantId:t.id,tenantName:t.name,room:t.room,
-    amount:t.weeklyRent,date:isoToday(),method:'bank_transfer',
-    reference:`Room ${t.room} weekly rent`,note:'Quick log',source:'manual',webhookStatus:null};
-  S.payments.unshift(p);
-  S.alerts.filter(a=>a.tenantId===t.id&&a.status==='pending').forEach(a=>a.status='dismissed');
-  save();render();toast(`${nzd(t.weeklyRent)} logged for ${t.name}`);
-}
-
-function deletePayment(id){
-  if(!confirm('Delete this payment record?'))return;
-  S.payments=S.payments.filter(p=>p.id!==id);
-  save();render();toast('Payment deleted','warning');
-}
-
-function exportPaymentsCSV(){
-  const rows=[['Date','Tenant','Room','Amount','Method','Reference','Source','Note'],...S.payments.map(p=>[p.date,p.tenantName,p.room,p.amount,p.method,p.reference||'',p.source,p.note||''])];
-  downloadCSV(rows,'payments.csv');toast('Payments exported to CSV');
-}
-
-// ─── Expenses ─────────────────────────────────────────────────────────────────
-function renderExpenses(){
-  const months=[...new Set(S.expenses.map(e=>e.date?.slice(0,7)))].sort().reverse();
-  el('content').innerHTML=`
-<div class="section-hdr">
-  <h2>Expense Ledger</h2>
-  <div style="display:flex;gap:8px">
-    <button class="btn btn-secondary" onclick="exportExpensesCSV()">⬇ Export CSV</button>
-    <button class="btn btn-primary" onclick="openAddExpense()">+ Add Expense</button>
+function editPayment(id) {
+  const p = S.payments.find(x => x.id === id); if (!p) return;
+  openModal(`
+<div class="modal-title">Edit Payment <button class="btn btn-ghost btn-sm" data-close>✕</button></div>
+<form>
+  <div class="form-row">
+    <div class="form-group"><label class="form-label">Tenant</label>
+      <select class="form-select" name="tenantId">
+        <option value="">Select...</option>
+        ${S.tenants.map(t => `<option value="${t.id}" ${t.id === p.tenantId ? 'selected' : ''}>${t.name} — Rm ${t.room}</option>`).join('')}
+        <option value="other" ${!p.tenantId ? 'selected' : ''}>Other</option>
+      </select>
+    </div>
+    <div class="form-group"><label class="form-label">Amount (NZD) *</label><input class="form-input" name="amount" type="number" min="0" step="0.01" value="${p.amount}" required></div>
   </div>
-</div>
+  <div class="form-row">
+    <div class="form-group"><label class="form-label">Date *</label><input class="form-input" name="date" type="date" value="${p.date}" required></div>
+    <div class="form-group"><label class="form-label">Method</label>
+      <select class="form-select" name="method">
+        <option value="bank_transfer" ${p.method === 'bank_transfer' ? 'selected' : ''}>Bank Transfer</option>
+        <option value="cash" ${p.method === 'cash' ? 'selected' : ''}>Cash</option>
+        <option value="online" ${p.method === 'online' ? 'selected' : ''}>Online</option>
+        <option value="other" ${p.method === 'other' ? 'selected' : ''}>Other</option>
+      </select>
+    </div>
+  </div>
+  <div class="form-group"><label class="form-label">Note</label><input class="form-input" name="note" value="${p.note || ''}"></div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+    <button type="submit" class="btn btn-primary">Save</button>
+  </div>
+</form>`, fd => {
+    const tid = fd.get('tenantId');
+    const tenant = S.tenants.find(t => t.id === tid);
+    Object.assign(p, { tenantId: tenant?.id || null, tenantName: tenant?.name || 'Other', room: tenant?.room || '—', amount: parseFloat(fd.get('amount')) || 0, date: fd.get('date'), method: fd.get('method'), note: fd.get('note') });
+    save(); closeModal(); render(); toast('Payment updated');
+  });
+}
+
+function deletePayment(id) {
+  if (!confirm('Delete this payment?')) return;
+  S.payments = S.payments.filter(p => p.id !== id);
+  save(); render(); toast('Deleted', 'info');
+}
+
+// ── Expenses ───────────────────────────────────────────────────────────────────
+const CATEGORIES = ['mortgage', 'rates', 'insurance', 'maintenance', 'power', 'internet', 'water', 'other'];
+
+function renderExpenses() {
+  el('topbar-actions').innerHTML = `
+    <button class="btn btn-secondary" onclick="exportCSV('expenses')">⬇ CSV</button>
+    <button class="btn btn-primary" onclick="openAddExpense()">+ Add Expense</button>`;
+
+  const months = [...new Set(S.expenses.map(e => e.date?.slice(0,7)))].filter(Boolean).sort().reverse();
+
+  el('content').innerHTML = `
 <div class="filters">
-  <select class="form-select" id="exp-month-filter" onchange="renderExpensesTable()">
+  <select class="form-select" id="ef-month" onchange="renderExpensesTable()" style="min-width:160px">
     <option value="">All Months</option>
-    ${months.map(m=>`<option value="${m}">${monthLabel(m)}</option>`).join('')}
+    ${months.map(m => `<option value="${m}">${monthLabel(m)}</option>`).join('')}
   </select>
-  <select class="form-select" id="exp-cat-filter" onchange="renderExpensesTable()">
+  <select class="form-select" id="ef-cat" onchange="renderExpensesTable()" style="min-width:160px">
     <option value="">All Categories</option>
-    ${['rates','insurance','maintenance','mortgage','utilities','other'].map(c=>`<option value="${c}">${c.charAt(0).toUpperCase()+c.slice(1)}</option>`).join('')}
+    ${CATEGORIES.map(c => `<option value="${c}">${c.charAt(0).toUpperCase()+c.slice(1)}</option>`).join('')}
   </select>
 </div>
-<div id="expenses-table"></div>`;
+<div id="expenses-body"></div>`;
   renderExpensesTable();
 }
 
-function renderExpensesTable(){
-  const mf=el('exp-month-filter')?.value;
-  const cf=el('exp-cat-filter')?.value;
-  let exps=[...S.expenses];
-  if(mf)exps=exps.filter(e=>e.date?.startsWith(mf));
-  if(cf)exps=exps.filter(e=>e.category===cf);
-  exps.sort((a,b)=>b.date?.localeCompare(a.date));
-  const total=exps.reduce((s,e)=>s+e.amount,0);
-  const byCategory={};
-  exps.forEach(e=>{byCategory[e.category]=(byCategory[e.category]||0)+e.amount});
-  const tbl=el('expenses-table');if(!tbl)return;
-  tbl.innerHTML=`
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px">
-${Object.entries(byCategory).map(([cat,amt])=>`<div class="card-sm"><div class="metric-label">${cat}</div><div style="font-weight:700;font-size:16px">${nzd(amt)}</div></div>`).join('')}
-</div>
-<p style="color:var(--text2);font-size:12px;margin-bottom:10px">${exps.length} records · Total: <strong style="color:var(--red)">${nzd(total)}</strong></p>
+function renderExpensesTable() {
+  const mf = el('ef-month')?.value;
+  const cf = el('ef-cat')?.value;
+  let rows = [...S.expenses].sort((a, b) => b.date?.localeCompare(a.date));
+  if (mf) rows = rows.filter(e => e.date?.startsWith(mf));
+  if (cf) rows = rows.filter(e => e.category === cf);
+  const total = rows.reduce((s, e) => s + e.amount, 0);
+
+  // Category totals for this filtered view
+  const cats = {};
+  rows.forEach(e => { cats[e.category] = (cats[e.category] || 0) + e.amount; });
+
+  const b = el('expenses-body'); if (!b) return;
+  b.innerHTML = `
+${Object.keys(cats).length > 1 ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+  ${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([cat,amt])=>`<div style="background:var(--bg2);border:1px solid var(--bd);border-radius:6px;padding:10px 14px"><div class="badge cat-${cat}" style="margin-bottom:4px">${cat.charAt(0).toUpperCase()+cat.slice(1)}</div><div style="font-weight:700;font-size:15px">${nzd(amt)}</div></div>`).join('')}
+</div>` : ''}
+<p style="color:var(--text2);font-size:12px;margin-bottom:10px">${rows.length} records · Total: <strong class="red">${nzd(total)}</strong></p>
 <div class="tbl-wrap"><table>
-<thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th></th></tr></thead>
-<tbody>
-${exps.length?exps.map(e=>`<tr>
-  <td>${fmtDate(e.date)}</td>
-  <td><span class="badge badge-blue">${e.category}</span></td>
-  <td>${e.description}</td>
-  <td style="color:var(--red);font-weight:600">${nzd(e.amount)}</td>
-  <td><button class="btn btn-ghost btn-sm" onclick="editExpense('${e.id}')">Edit</button> <button class="btn btn-ghost btn-sm" onclick="deleteExpense('${e.id}')">✕</button></td>
-</tr>`).join(''):`<tr><td colspan="5" class="tbl-empty">No expenses match the current filters.</td></tr>`}
-</tbody></table></div>`;
+  <thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th></th></tr></thead>
+  <tbody>${rows.length ? rows.map(e => `<tr>
+    <td>${fmtDate(e.date)}</td>
+    <td><span class="badge cat-${e.category}">${e.category.charAt(0).toUpperCase()+e.category.slice(1)}</span></td>
+    <td>${e.description}</td>
+    <td style="color:var(--red);font-weight:700">${nzd(e.amount)}</td>
+    <td><button class="btn btn-ghost btn-sm" onclick="editExpense('${e.id}')">Edit</button> <button class="btn btn-ghost btn-sm" onclick="deleteExpense('${e.id}')">✕</button></td>
+  </tr>`).join('') : `<tr><td colspan="5" class="empty-row">No expenses yet. Click "+ Add Expense" to add one.</td></tr>`}
+  </tbody>
+</table></div>`;
 }
 
-function openAddExpense(existing){
-  const e=existing||{};
+function openAddExpense(existing) {
+  const e = existing || {};
   openModal(`
-<div class="modal-title">${existing?'Edit Expense':'Add Expense'} <button class="btn btn-ghost btn-sm" data-close>✕</button></div>
+<div class="modal-title">${existing ? 'Edit Expense' : 'Add Expense'} <button class="btn btn-ghost btn-sm" data-close>✕</button></div>
 <form>
   <div class="form-row">
     <div class="form-group"><label class="form-label">Category *</label>
       <select class="form-select" name="category" required>
-        ${['rates','insurance','maintenance','mortgage','utilities','other'].map(c=>`<option value="${c}" ${e.category===c?'selected':''}>${c.charAt(0).toUpperCase()+c.slice(1)}</option>`).join('')}
+        ${CATEGORIES.map(c => `<option value="${c}" ${e.category === c ? 'selected' : ''}>${c.charAt(0).toUpperCase()+c.slice(1)}</option>`).join('')}
       </select>
     </div>
-    <div class="form-group"><label class="form-label">Amount (NZD) *</label><input class="form-input" name="amount" type="number" min="0" step="0.01" value="${e.amount||''}" required placeholder="0.00"></div>
+    <div class="form-group"><label class="form-label">Amount (NZD) *</label><input class="form-input" name="amount" type="number" min="0" step="0.01" value="${e.amount || ''}" required placeholder="0.00"></div>
   </div>
-  <div class="form-group"><label class="form-label">Description *</label><input class="form-input" name="description" value="${e.description||''}" required placeholder="e.g. Annual rates Q1"></div>
-  <div class="form-group"><label class="form-label">Date *</label><input class="form-input" name="date" type="date" value="${e.date||isoToday()}" required></div>
+  <div class="form-group"><label class="form-label">Description *</label><input class="form-input" name="description" value="${e.description || ''}" required placeholder="e.g. Monthly mortgage payment"></div>
+  <div class="form-group"><label class="form-label">Date *</label><input class="form-input" name="date" type="date" value="${e.date || today()}" required></div>
   <div class="modal-footer">
     <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-    <button type="submit" class="btn btn-primary">${existing?'Save':'Add Expense'}</button>
+    <button type="submit" class="btn btn-primary">${existing ? 'Save' : 'Add Expense'}</button>
   </div>
-</form>`,fd=>{
-    const data={category:fd.get('category'),amount:parseFloat(fd.get('amount'))||0,description:fd.get('description'),date:fd.get('date')};
-    if(existing){Object.assign(existing,data)}
-    else{S.expenses.unshift({id:uuid(),...data})}
-    save();closeModal();render();toast(existing?'Expense updated':'Expense added');
+</form>`, fd => {
+    const data = { category: fd.get('category'), amount: parseFloat(fd.get('amount')) || 0, description: fd.get('description'), date: fd.get('date') };
+    if (existing) { Object.assign(existing, data); }
+    else { S.expenses.unshift({ id: uid(), ...data }); }
+    save(); closeModal(); render(); toast(existing ? 'Expense updated' : 'Expense added');
   });
 }
 
-function editExpense(id){const e=S.expenses.find(x=>x.id===id);if(e)openAddExpense(e)}
-function deleteExpense(id){
-  if(!confirm('Delete this expense?'))return;
-  S.expenses=S.expenses.filter(e=>e.id!==id);
-  save();render();toast('Expense deleted','warning');
+function editExpense(id) { const e = S.expenses.find(x => x.id === id); if (e) openAddExpense(e); }
+
+function deleteExpense(id) {
+  if (!confirm('Delete this expense?')) return;
+  S.expenses = S.expenses.filter(e => e.id !== id);
+  save(); render(); toast('Deleted', 'info');
 }
 
-function exportExpensesCSV(){
-  const rows=[['Date','Category','Description','Amount'],...S.expenses.map(e=>[e.date,e.category,e.description,e.amount])];
-  downloadCSV(rows,'expenses.csv');toast('Expenses exported to CSV');
-}
-
-// ─── Alerts ───────────────────────────────────────────────────────────────────
-function renderAlerts(){
-  const pending=S.alerts.filter(a=>a.status==='pending');
-  const sent=S.alerts.filter(a=>a.status==='sent');
-  const dismissed=S.alerts.filter(a=>a.status==='dismissed');
-  el('content').innerHTML=`
-<div class="section-hdr">
-  <h2>Late Payment Alerts</h2>
-  <div style="display:flex;gap:8px">
-    <button class="btn btn-secondary" onclick="checkAlerts();render();toast('Alerts refreshed')">Refresh</button>
-    ${dismissed.length?`<button class="btn btn-ghost" onclick="S.alerts=S.alerts.filter(a=>a.status!=='dismissed');save();render();toast('Dismissed alerts cleared')">Clear dismissed</button>`:''}
-  </div>
-</div>
-
-${pending.length?`
-<div style="margin-bottom:24px">
-  <h3 style="font-size:13px;color:var(--red);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">⚠ Overdue (${pending.length})</h3>
-  ${pending.map(a=>`
-  <div class="alert-item overdue">
-    <div class="alert-left">
-      <div class="alert-name">${a.tenantName} — Room ${a.room}</div>
-      <div class="alert-detail">Rent ${nzd(a.amount)} was due ${fmtDate(a.dueDate)} · Alert created ${fmtDate(a.createdAt)}</div>
-    </div>
-    <div class="alert-actions">
-      <button class="btn btn-secondary btn-sm" onclick="sendEmailAlert(S.alerts.find(x=>x.id==='${a.id}'))">✉ Email</button>
-      <button class="btn btn-secondary btn-sm" onclick="sendSmsAlert(S.alerts.find(x=>x.id==='${a.id}'))">📱 SMS</button>
-      <button class="btn btn-secondary btn-sm" onclick="sendPushAlert(S.alerts.find(x=>x.id==='${a.id}'))">🔔 Push</button>
-      <button class="btn btn-ghost btn-sm" onclick="logPaymentForTenant('${a.tenantId}')">Log Payment</button>
-      <button class="btn btn-ghost btn-sm" onclick="dismissAlert('${a.id}')">Dismiss</button>
-    </div>
-  </div>`).join('')}
-</div>`:'<div class="card" style="text-align:center;padding:32px;margin-bottom:24px"><div style="font-size:40px;margin-bottom:8px">✅</div><p style="color:var(--text2)">No overdue payments. All tenants up to date.</p></div>'}
-
-${sent.length?`
-<div style="margin-bottom:24px">
-  <h3 style="font-size:13px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">Alerts Sent (${sent.length})</h3>
-  ${sent.map(a=>`<div class="alert-item" style="opacity:.6"><div class="alert-left"><div class="alert-name">${a.tenantName} — Room ${a.room}</div><div class="alert-detail">Due ${fmtDate(a.dueDate)} · Alert sent</div></div><span class="badge badge-green">Sent</span></div>`).join('')}
-</div>`:''}
-
-<div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:18px">
-  <h3 style="font-size:13px;font-weight:600;margin-bottom:12px">Alert Configuration</h3>
-  <p style="font-size:12px;color:var(--text2);margin-bottom:8px">Grace period: <strong style="color:var(--text)">${S.settings.alertGraceHours||24} hours</strong> after rent due date before alert triggers.</p>
-  <p style="font-size:12px;color:var(--text2)">Configure email (EmailJS), SMS (Twilio webhook), and alert timing in <a href="#" onclick="navigate('settings')" style="color:var(--blue)">Settings</a>.</p>
-</div>`;
-}
-
-// ─── Webhook ──────────────────────────────────────────────────────────────────
-function renderWebhook(){
-  const unmatched=S.payments.filter(p=>p.webhookStatus==='unmatched');
-  el('content').innerHTML=`
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px">
-  <div class="card">
-    <h2 style="font-size:15px;font-weight:700;margin-bottom:16px">🔗 Webhook Endpoint</h2>
-    <p style="font-size:12px;color:var(--text2);margin-bottom:12px">Run the companion <code style="color:var(--blue)">webhook-server.js</code> to receive real webhooks. Configure the server URL in Settings.</p>
-    <div style="margin-bottom:12px">
-      <div class="form-label">Webhook Receiver URL</div>
-      <div class="code-block">${S.settings.webhookServerUrl||'http://localhost:3001'}/webhook
-<button class="btn btn-ghost btn-sm code-copy" onclick="navigator.clipboard.writeText('${S.settings.webhookServerUrl||'http://localhost:3001'}/webhook');toast('Copied!')">Copy</button></div>
-    </div>
-    <div style="margin-bottom:12px">
-      <div class="form-label">Expected JSON Payload</div>
-      <div class="code-block">{
-  "amount": 250,
-  "reference": "Room 3 Marcus",
-  "date": "2026-06-08",
-  "method": "bank_transfer"
-}</div>
-    </div>
-    <div style="display:flex;align-items:center;gap:10px">
-      <div id="sse-status-big"><div class="sse-dot ${el('sse-dot')?.className?.includes('connected')?'connected':''}" id="sse-dot-big"></div></div>
-      <div>
-        <div style="font-size:13px;font-weight:600" id="sse-label-big">${el('sse-label')?.textContent||'Webhook server offline'}</div>
-        <div style="font-size:11px;color:var(--text2)">SSE connection to webhook server</div>
-      </div>
-      <button class="btn btn-secondary btn-sm" onclick="connectSSE();setTimeout(render,500)">Reconnect</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2 style="font-size:15px;font-weight:700;margin-bottom:16px">🧪 Test Webhook Simulator</h2>
-    <p style="font-size:12px;color:var(--text2);margin-bottom:12px">Paste a JSON payload below to simulate a webhook call and test tenant matching.</p>
-    <div class="form-group">
-      <label class="form-label">JSON Payload</label>
-      <textarea class="form-textarea" id="webhook-test-payload" style="height:120px;font-family:monospace;font-size:12px">{"amount": 250, "reference": "Room 1 rent", "date": "${isoToday()}", "method": "bank_transfer"}</textarea>
-    </div>
-    <button class="btn btn-primary" onclick="runWebhookTest()">▶ Simulate Webhook</button>
-    <div id="webhook-result" style="margin-top:12px"></div>
-  </div>
-</div>
-
-${unmatched.length?`
-<div class="card">
-  <h2 style="font-size:15px;font-weight:700;margin-bottom:16px">⚠ Unmatched Payments (${unmatched.length})</h2>
-  <p style="font-size:12px;color:var(--text2);margin-bottom:12px">These webhook payments couldn't be matched to a tenant. Edit or reassign them.</p>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Date</th><th>Amount</th><th>Reference</th><th>Actions</th></tr></thead>
-    <tbody>
-    ${unmatched.map(p=>`<tr class="overdue-row">
-      <td>${fmtDate(p.date)}</td>
-      <td style="color:var(--yellow);font-weight:600">${nzd(p.amount)}</td>
-      <td style="font-size:12px;color:var(--text2)">${p.reference||'—'}</td>
-      <td><button class="btn btn-secondary btn-sm" onclick="reassignPayment('${p.id}')">Assign to Tenant</button> <button class="btn btn-ghost btn-sm" onclick="deletePayment('${p.id}')">Delete</button></td>
-    </tr>`).join('')}
-    </tbody>
-  </table></div>
-</div>`:''}
-
-<div class="card" style="margin-top:20px">
-  <h2 style="font-size:15px;font-weight:700;margin-bottom:16px">📋 Tenant Reference Guide</h2>
-  <p style="font-size:12px;color:var(--text2);margin-bottom:12px">The webhook matcher looks for these strings in the payment reference field (case-insensitive):</p>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Tenant</th><th>Room</th><th>Matches any of</th></tr></thead>
-    <tbody>
-    ${S.tenants.map(t=>`<tr>
-      <td style="font-weight:500">${t.name}</td>
-      <td>Rm ${t.room}</td>
-      <td style="font-size:12px;color:var(--text2)">"${t.name.toLowerCase()}", "room ${t.room.toLowerCase()}", "rm${t.room.toLowerCase()}", "${t.room.toLowerCase()}"</td>
-    </tr>`).join('') || `<tr><td colspan="3" class="tbl-empty">No tenants set up yet.</td></tr>`}
-    </tbody>
-  </table></div>
-</div>`;
-}
-
-function runWebhookTest(){
-  try{
-    const payload=JSON.parse(el('webhook-test-payload').value);
-    const p=processWebhookPayload(payload);
-    const res=el('webhook-result');
-    if(!p){res.innerHTML='<span style="color:var(--red)">Invalid payload</span>';return}
-    const isMatched=p.webhookStatus==='matched';
-    res.innerHTML=`<div style="background:var(--bg3);border:1px solid ${isMatched?'var(--green)':'var(--yellow)'};border-radius:6px;padding:12px;font-size:12px">
-      <div style="font-weight:700;color:${isMatched?'var(--green)':'var(--yellow)'};margin-bottom:6px">${isMatched?'✓ MATCHED':'⚠ UNMATCHED'}</div>
-      <div>Amount: <strong>${nzd(p.amount)}</strong></div>
-      <div>Tenant: <strong>${p.tenantName}</strong> ${isMatched?`(Rm ${p.room})`:'(no tenant found — logged as unmatched)'}</div>
-      <div>Date: ${fmtDate(p.date)}</div>
-      <div style="margin-top:8px;color:var(--text2)">Payment has been logged. Go to Payments to review.</div>
-    </div>`;
-    render();
-  }catch(e){el('webhook-result').innerHTML=`<span style="color:var(--red)">JSON parse error: ${e.message}</span>`}
-}
-
-function reassignPayment(id){
-  const p=S.payments.find(x=>x.id===id);if(!p)return;
-  openModal(`
-<div class="modal-title">Assign Payment to Tenant <button class="btn btn-ghost btn-sm" data-close>✕</button></div>
-<p style="color:var(--text2);font-size:13px;margin-bottom:16px">Payment: <strong>${nzd(p.amount)}</strong> on ${fmtDate(p.date)} — Ref: "${p.reference}"</p>
-<form>
-  <div class="form-group"><label class="form-label">Assign to Tenant *</label>
-    <select class="form-select" name="tenantId" required>
-      <option value="">Select tenant...</option>
-      ${S.tenants.map(t=>`<option value="${t.id}">${t.name} — Rm ${t.room}</option>`).join('')}
-    </select>
-  </div>
-  <div class="modal-footer">
-    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-    <button type="submit" class="btn btn-primary">Assign</button>
-  </div>
-</form>`,fd=>{
-    const t=S.tenants.find(x=>x.id===fd.get('tenantId'));
-    if(!t)return;
-    p.tenantId=t.id;p.tenantName=t.name;p.room=t.room;p.webhookStatus='matched';
-    const pending=S.alerts.filter(a=>a.tenantId===t.id&&a.status==='pending');
-    pending.forEach(a=>a.status='dismissed');
-    save();closeModal();render();toast(`Payment assigned to ${t.name}`);
-  });
-}
-
-// ─── Settings ─────────────────────────────────────────────────────────────────
-function renderSettings(){
-  const s=S.settings;
-  el('content').innerHTML=`
-<div class="settings-grid">
-  <div class="card">
-    <h2 style="font-size:15px;font-weight:700;margin-bottom:16px">📧 EmailJS (Automated Email Alerts)</h2>
-    <p style="font-size:12px;color:var(--text2);margin-bottom:14px">Create a free account at <a href="https://emailjs.com" target="_blank">emailjs.com</a>. Without config, alerts use mailto links.</p>
-    <div class="form-group"><label class="form-label">Public Key</label><input class="form-input" id="s-ejs-pk" value="${s.emailjsPublicKey||''}" placeholder="user_xxxxxx"></div>
-    <div class="form-group"><label class="form-label">Service ID</label><input class="form-input" id="s-ejs-sid" value="${s.emailjsServiceId||''}" placeholder="service_xxxxxx"></div>
-    <div class="form-group"><label class="form-label">Template ID</label><input class="form-input" id="s-ejs-tid" value="${s.emailjsTemplateId||''}" placeholder="template_xxxxxx"></div>
-    <div class="form-group"><label class="form-label">Your Email (for mailto fallback)</label><input class="form-input" id="s-email" value="${s.landlordEmail||''}" placeholder="you@email.com" type="email"></div>
-  </div>
-
-  <div class="card">
-    <h2 style="font-size:15px;font-weight:700;margin-bottom:16px">📱 SMS Alert Webhook</h2>
-    <p style="font-size:12px;color:var(--text2);margin-bottom:14px">POST webhook URL that accepts <code>{"to": "+64...", "message": "..."}</code>. Works with Twilio, Make.com, Zapier, etc.</p>
-    <div class="form-group"><label class="form-label">SMS Webhook URL</label><input class="form-input" id="s-sms" value="${s.smsWebhookUrl||''}" placeholder="https://hook.make.com/..."></div>
-    <div class="form-group"><label class="form-label">Your Phone (for testing)</label><input class="form-input" id="s-phone" value="${s.landlordPhone||''}" placeholder="+64 21 000 0000"></div>
-  </div>
-
-  <div class="card">
-    <h2 style="font-size:15px;font-weight:700;margin-bottom:16px">🔗 Webhook Server</h2>
-    <p style="font-size:12px;color:var(--text2);margin-bottom:14px">URL where webhook-server.js is running. Used for SSE connection and auto-payment logging.</p>
-    <div class="form-group"><label class="form-label">Webhook Server URL</label><input class="form-input" id="s-ws-url" value="${s.webhookServerUrl||'http://localhost:3001'}" placeholder="http://localhost:3001"></div>
-    <div class="form-group"><label class="form-label">Grace Period (hours before alert)</label><input class="form-input" id="s-grace" type="number" min="1" max="168" value="${s.alertGraceHours||24}" placeholder="24"></div>
-  </div>
-
-  <div class="card">
-    <h2 style="font-size:15px;font-weight:700;margin-bottom:16px">⚙️ General</h2>
-    <div class="toggle-row">
-      <div><div style="font-size:13px;font-weight:500">Browser Push Notifications</div><div style="font-size:12px;color:var(--text2)">Enable for in-browser alerts</div></div>
-      <label class="toggle"><input type="checkbox" id="s-push" ${s.pushEnabled?'checked':''} onchange="requestPush(this)"><span class="toggle-slider"></span></label>
-    </div>
-    <div style="margin-top:20px">
-      <h3 style="font-size:13px;font-weight:600;margin-bottom:12px;color:var(--red)">Danger Zone</h3>
-      <button class="btn btn-danger btn-sm" onclick="clearAllData()">Clear All Data</button>
-      <p style="font-size:11px;color:var(--text3);margin-top:6px">Deletes all tenants, payments, expenses and alerts from localStorage.</p>
-    </div>
-  </div>
-</div>
-<div style="margin-top:20px;display:flex;justify-content:flex-end">
-  <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
-</div>`;
-}
-
-function saveSettings(){
-  S.settings={
-    emailjsPublicKey:el('s-ejs-pk')?.value||'',
-    emailjsServiceId:el('s-ejs-sid')?.value||'',
-    emailjsTemplateId:el('s-ejs-tid')?.value||'',
-    smsWebhookUrl:el('s-sms')?.value||'',
-    webhookServerUrl:el('s-ws-url')?.value||'http://localhost:3001',
-    alertGraceHours:parseInt(el('s-grace')?.value)||24,
-    pushEnabled:el('s-push')?.checked||false,
-    landlordEmail:el('s-email')?.value||'',
-    landlordPhone:el('s-phone')?.value||''
-  };
-  save();connectSSE();toast('Settings saved');
-  if(S.settings.emailjsPublicKey){
-    const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
-    s.onload=()=>emailjs.init(S.settings.emailjsPublicKey);document.head.appendChild(s);
+// ── CSV Export ─────────────────────────────────────────────────────────────────
+function exportCSV(type) {
+  let rows, filename;
+  if (type === 'payments') {
+    rows = [['Date', 'Tenant', 'Room', 'Amount', 'Method', 'Note'], ...S.payments.map(p => [p.date, p.tenantName, p.room, p.amount, p.method, p.note || ''])];
+    filename = 'income.csv';
+  } else {
+    rows = [['Date', 'Category', 'Description', 'Amount'], ...S.expenses.map(e => [e.date, e.category, e.description, e.amount])];
+    filename = 'expenses.csv';
   }
+  const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = filename; a.click(); URL.revokeObjectURL(a.href);
+  toast(`${filename} downloaded`);
 }
 
-function requestPush(cb){
-  if(cb.checked&&'Notification'in window){
-    Notification.requestPermission().then(p=>{if(p!=='granted'){cb.checked=false;toast('Permission denied','warning')}});
-  }
-}
-
-function clearAllData(){
-  if(!confirm('Delete ALL data? This cannot be undone.'))return;
-  if(!confirm('Are you sure? All tenants, payments, expenses and alerts will be lost.'))return;
-  S={tenants:[],payments:[],expenses:[],alerts:[],settings:S.settings};
-  save();render();toast('All data cleared','warning');
-}
-
-// ─── Help ─────────────────────────────────────────────────────────────────────
-function renderHelp(){
-  el('content').innerHTML=`
-<div style="max-width:700px">
-<div class="card" style="margin-bottom:20px">
-  <h2 style="font-size:15px;font-weight:700;margin-bottom:6px">🚀 Quick Start</h2>
-  <p style="font-size:12px;color:var(--text2);margin-bottom:16px">Get automated payment logging working in 15 minutes.</p>
-  <div class="help-step">
-    <div class="step-num">1</div>
-    <div class="step-content"><h4>Add your tenants</h4><p>Go to Tenants → Add Tenant. Enter name, room, weekly rent, and the day rent is due. The system uses this to detect late payments automatically.</p></div>
-  </div>
-  <div class="help-step">
-    <div class="step-num">2</div>
-    <div class="step-content"><h4>Run the webhook server</h4><p>Install Node.js, then run <code style="color:var(--blue)">node webhook-server.js</code> in the same folder as the server file. It starts on port 3001 and receives payment webhooks.</p></div>
-  </div>
-  <div class="help-step">
-    <div class="step-num">3</div>
-    <div class="step-content"><h4>Connect your bank alerts to Make.com</h4><p>Most NZ banks send email notifications for incoming payments. Forward these to Make.com or Zapier using the steps below.</p></div>
-  </div>
-  <div class="help-step">
-    <div class="step-num">4</div>
-    <div class="step-content"><h4>Payments auto-log</h4><p>Once set up, every bank transfer triggers a webhook → the app matches the reference to a tenant → payment logged automatically. You only see unmatched ones for review.</p></div>
-  </div>
-</div>
-
-<div class="card" style="margin-bottom:20px">
-  <h2 style="font-size:15px;font-weight:700;margin-bottom:6px">⚙️ Make.com / Zapier Integration</h2>
-  <p style="font-size:12px;color:var(--text2);margin-bottom:16px">How to connect your bank to this app via email parsing.</p>
-  <div class="help-step">
-    <div class="step-num">1</div>
-    <div class="step-content"><h4>Enable bank payment alerts</h4><p>Log into your NZ bank (ANZ, BNZ, ASB, Westpac, Kiwibank) and turn on email notifications for incoming transfers. These emails will include the amount and reference.</p></div>
-  </div>
-  <div class="help-step">
-    <div class="step-num">2</div>
-    <div class="step-content"><h4>Set up email forwarding to Make.com</h4><p>In Make.com, create a new scenario. Add an Email (IMAP) or Gmail module as a trigger. Set it to watch for emails from your bank's notification address. Alternatively, create a Gmail filter to auto-forward bank alert emails to Make.com's email-to-hook address.</p></div>
-  </div>
-  <div class="help-step">
-    <div class="step-num">3</div>
-    <div class="step-content"><h4>Parse the email content</h4><p>Add a Text Parser module. Use regex to extract: <br>• Amount: <code style="color:var(--blue)">\\$([\\d,]+\\.\\d{2})</code><br>• Reference: usually in the email body as "Reference: [text]"<br>• Date: from the email's received date</p></div>
-  </div>
-  <div class="help-step">
-    <div class="step-num">4</div>
-    <div class="step-content"><h4>POST to your webhook</h4><p>Add an HTTP module → POST request. URL: <code style="color:var(--blue)">${S.settings.webhookServerUrl||'http://localhost:3001'}/webhook</code><br>Body (JSON):<br><code style="color:var(--blue)">{"amount": {{parsed_amount}}, "reference": "{{parsed_reference}}", "date": "{{today}}"}</code></p></div>
-  </div>
-  <div class="help-step">
-    <div class="step-num">5</div>
-    <div class="step-content"><h4>Done — fully automated</h4><p>Every bank payment now auto-logs in the tracker. Matched payments clear any overdue alerts. Unmatched payments are flagged for manual review in the Webhook tab.</p></div>
-  </div>
-</div>
-
-<div class="card" style="margin-bottom:20px">
-  <h2 style="font-size:15px;font-weight:700;margin-bottom:16px">📱 SMS Alerts via Twilio + Make.com</h2>
-  <div class="help-step">
-    <div class="step-num">1</div>
-    <div class="step-content"><h4>Create a Twilio account</h4><p>Sign up at twilio.com, get a NZ phone number. Note your Account SID and Auth Token.</p></div>
-  </div>
-  <div class="help-step">
-    <div class="step-num">2</div>
-    <div class="step-content"><h4>Create a Make.com SMS webhook</h4><p>In Make.com, create a scenario: Webhook trigger → Twilio "Create Message" module. The webhook URL accepts <code style="color:var(--blue)">{"to": "+64...", "message": "..."}</code> and sends the SMS via Twilio.</p></div>
-  </div>
-  <div class="help-step">
-    <div class="step-num">3</div>
-    <div class="step-content"><h4>Paste the webhook URL in Settings</h4><p>Go to Settings → SMS Webhook URL and paste your Make.com webhook URL. Now the Alert buttons will send real SMS messages.</p></div>
-  </div>
-</div>
-
-<div class="card">
-  <h2 style="font-size:15px;font-weight:700;margin-bottom:16px">📧 EmailJS Setup (Automated Email Alerts)</h2>
-  <div class="help-step">
-    <div class="step-num">1</div>
-    <div class="step-content"><h4>Create EmailJS account</h4><p>Sign up at emailjs.com (free tier: 200 emails/month). Create an email service (Gmail, Outlook, etc.).</p></div>
-  </div>
-  <div class="help-step">
-    <div class="step-num">2</div>
-    <div class="step-content"><h4>Create an email template</h4><p>Template variables: <code style="color:var(--blue)">{{to_name}}</code>, <code style="color:var(--blue)">{{room}}</code>, <code style="color:var(--blue)">{{amount}}</code>, <code style="color:var(--blue)}>{{due_date}}</code>. Subject: "Rent Overdue Notice — Room {{room}}"</p></div>
-  </div>
-  <div class="help-step">
-    <div class="step-num">3</div>
-    <div class="step-content"><h4>Add credentials to Settings</h4><p>Copy your Public Key, Service ID, and Template ID from EmailJS → paste into Settings. The alert buttons will now send real emails automatically.</p></div>
-  </div>
-</div>
-</div>`;
-}
-
-// ─── CSV Export ───────────────────────────────────────────────────────────────
-function downloadCSV(rows,filename){
-  const csv=rows.map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
-  a.download=filename;a.click();URL.revokeObjectURL(a.href);
-}
-
-// ─── Init ─────────────────────────────────────────────────────────────────────
-async function init(){
-  // Show loading state
-  el('content').innerHTML='<div style="text-align:center;padding:80px;color:var(--text2)"><div style="font-size:32px;margin-bottom:12px">🏠</div><div>Loading...</div></div>';
-
+// ── Start ──────────────────────────────────────────────────────────────────────
+(async () => {
+  if (!isConfigured()) { showSetup(); return; }
   await load();
-
-  if(S.settings?.emailjsPublicKey){
-    const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
-    sc.onload=()=>emailjs.init(S.settings.emailjsPublicKey);document.head.appendChild(sc);
-  }
-
-  // Seed demo data only if completely fresh
-  if(!S.tenants?.length){
-    const demoId1=uuid(),demoId2=uuid(),demoId3=uuid();
-    const today=new Date();
-    S.tenants=[
-      {id:demoId1,name:'Sarah Johnson',room:'1',weeklyRent:280,rentDueDayType:'weekly',rentDueDay:1,startDate:'2025-01-15',email:'sarah@example.com',phone:'+64 21 111 0001',active:true},
-      {id:demoId2,name:'Marcus Chen',room:'2',weeklyRent:320,rentDueDayType:'weekly',rentDueDay:1,startDate:'2025-03-01',email:'marcus@example.com',phone:'+64 21 111 0002',active:true},
-      {id:demoId3,name:'Aroha Williams',room:'3',weeklyRent:260,rentDueDayType:'monthly',rentDueDay:1,startDate:'2025-06-01',email:'aroha@example.com',phone:'+64 21 111 0003',active:true}
-    ];
-    const ld=d=>{const x=new Date(today);x.setDate(x.getDate()-d);return x.toISOString().slice(0,10)};
-    S.payments=[
-      {id:uuid(),tenantId:demoId1,tenantName:'Sarah Johnson',room:'1',amount:280,date:ld(3),method:'bank_transfer',reference:'Sarah Johnson rent',note:'',source:'webhook',webhookStatus:'matched'},
-      {id:uuid(),tenantId:demoId2,tenantName:'Marcus Chen',room:'2',amount:320,date:ld(3),method:'bank_transfer',reference:'Marcus Chen',note:'',source:'webhook',webhookStatus:'matched'},
-      {id:uuid(),tenantId:demoId1,tenantName:'Sarah Johnson',room:'1',amount:280,date:ld(10),method:'bank_transfer',reference:'Sarah Johnson',note:'',source:'manual',webhookStatus:null},
-      {id:uuid(),tenantId:null,tenantName:'Unmatched',room:'?',amount:150,date:ld(1),method:'bank_transfer',reference:'Flatmates contribution',note:'',source:'webhook',webhookStatus:'unmatched'}
-    ];
-    S.expenses=[
-      {id:uuid(),category:'rates',description:'Q1 Rates — Wellington City Council',amount:890,date:ld(45)},
-      {id:uuid(),category:'insurance',description:'Annual landlord insurance — Tower',amount:1240,date:ld(30)},
-      {id:uuid(),category:'mortgage',description:'Monthly mortgage payment',amount:2100,date:ld(8)},
-      {id:uuid(),category:'maintenance',description:'Plumber — blocked drain Rm 2',amount:185,date:ld(15)},
-      {id:uuid(),category:'utilities',description:'Water rates Q2',amount:120,date:ld(5)}
-    ];
-    save();
-  }
-
-  checkAlerts();
-  connectSSE();
   render();
-
-  // Refresh alert check every 15 minutes
-  setInterval(()=>{checkAlerts();updateAlertBadge()},15*60*1000);
-}
-
-init();
+})();
 </script>
 </body>
 </html>
