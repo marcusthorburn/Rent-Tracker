@@ -33,10 +33,10 @@ body { background: var(--bg); color: var(--text); font-family: var(--font); font
 .nav-item:hover { background: var(--bg3); color: var(--text); }
 .nav-item.active { background: var(--bg3); color: var(--green); border-right: 2px solid var(--green); }
 .nav-item .ic { font-size: 15px; width: 18px; text-align: center; }
-#nav-ver { margin-top: auto; padding: 12px 16px; font-size: 11px; color: var(--text3); border-top: 1px solid var(--bd); }
+#nav-ver { margin-top: auto; padding: 12px 16px; font-size: 11px; color: var(--text3); border-top: 1px solid var(--bd); cursor: pointer; }
 #main { margin-left: 200px; }
 #topbar { padding: 14px 24px; border-bottom: 1px solid var(--bd); background: var(--bg2); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
-#topbar h1 { font-size: 17px; font-weight: 600; }
+#topbar h1 { font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
 #content { padding: 24px; max-width: 1100px; }
 
 /* Cards & Metrics */
@@ -134,6 +134,18 @@ tr:hover td { background: var(--bg3); }
 .cat-water       { background: rgba(77,143,255,.15); color: var(--blue); }
 .cat-other       { background: var(--bg3); color: var(--text2); }
 
+/* Property cards */
+.prop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.pcard { background: var(--bg2); border: 1px solid var(--bd); border-radius: 12px; padding: 22px; cursor: pointer; transition: all .15s; }
+.pcard:hover { border-color: var(--green); transform: translateY(-2px); }
+.pcard-name { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.pcard-addr { font-size: 12px; color: var(--text2); margin-bottom: 16px; }
+.pcard-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.pstat { background: var(--bg3); border-radius: 6px; padding: 10px 12px; }
+.pstat-label { font-size: 10px; color: var(--text2); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 3px; }
+.pstat-value { font-size: 15px; font-weight: 700; }
+.pcard-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--bd); font-size: 12px; color: var(--text2); }
+
 ::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
 
@@ -149,22 +161,16 @@ tr:hover td { background: var(--bg3); }
   .metrics { grid-template-columns: 1fr 1fr; gap: 10px; }
   .metric { padding: 12px 14px; }
   .metric-value { font-size: 18px; }
-  /* Stack dashboard two-column grids */
   #content > div[style*="grid-template-columns:1fr 1fr"] { display: flex !important; flex-direction: column !important; }
-  /* Tenant cards full width */
   .tenant-grid { grid-template-columns: 1fr; }
-  /* Modal full screen on mobile */
+  .prop-grid { grid-template-columns: 1fr; }
   #modal { max-width: 100%; max-height: 95vh; margin: 0 10px; border-radius: 12px 12px 0 0; position: fixed; bottom: 0; left: 0; right: 0; margin: 0; border-radius: 16px 16px 0 0; }
   #modal-overlay { align-items: flex-end; }
-  /* Tables scroll */
   .tbl-wrap { font-size: 12px; }
   th, td { padding: 8px 10px; }
-  /* Buttons bigger touch targets */
   .btn { padding: 9px 14px; font-size: 13px; }
   .btn-sm { padding: 7px 11px; font-size: 12px; }
-  /* Topbar actions wrap */
   #topbar-actions { display: flex; gap: 6px; }
-  /* Bottom nav */
   #bottom-nav {
     display: flex;
     position: fixed;
@@ -181,7 +187,6 @@ tr:hover td { background: var(--bg3); }
   }
   .bnav-item .bic { font-size: 20px; }
   .bnav-item.active { color: var(--green); }
-  /* Toast bottom offset on mobile */
   #toasts { bottom: 80px; right: 12px; left: 12px; }
   .toast { min-width: unset; }
 }
@@ -191,24 +196,25 @@ tr:hover td { background: var(--bg3); }
 
 <nav id="nav">
   <div id="logo"><span>🏠</span>Rental Tracker</div>
-  <div class="nav-item active" data-view="dashboard"><span class="ic">📊</span>Dashboard</div>
-  <div class="nav-item" data-view="tenants"><span class="ic">👤</span>Tenants</div>
-  <div class="nav-item" data-view="payments"><span class="ic">💰</span>Income</div>
-  <div class="nav-item" data-view="expenses"><span class="ic">📋</span>Expenses</div>
-  <div id="nav-ver" style="cursor:pointer" onclick="saveCfg({});showSetup()" title="Change cloud storage settings">☁️ Storage settings</div>
+  <div class="nav-item" id="nav-properties" onclick="goProperties()"><span class="ic">🏘</span>Properties</div>
+  <div class="nav-item" id="nav-dashboard" data-view="dashboard"><span class="ic">📊</span>Dashboard</div>
+  <div class="nav-item" id="nav-tenants" data-view="tenants"><span class="ic">👤</span>Tenants</div>
+  <div class="nav-item" id="nav-payments" data-view="payments"><span class="ic">💰</span>Income</div>
+  <div class="nav-item" id="nav-expenses" data-view="expenses"><span class="ic">📋</span>Expenses</div>
+  <div id="nav-ver" onclick="saveCfg({});showSetup()" title="Change cloud storage settings">☁️ Storage settings</div>
 </nav>
 
-<!-- Mobile bottom tab bar -->
 <div id="bottom-nav">
-  <div class="bnav-item active" data-view="dashboard"><span class="bic">📊</span>Dashboard</div>
-  <div class="bnav-item" data-view="tenants"><span class="bic">👤</span>Tenants</div>
-  <div class="bnav-item" data-view="payments"><span class="bic">💰</span>Income</div>
-  <div class="bnav-item" data-view="expenses"><span class="bic">📋</span>Expenses</div>
+  <div class="bnav-item" id="bnav-properties" onclick="goProperties()"><span class="bic">🏘</span>Props</div>
+  <div class="bnav-item" id="bnav-dashboard" data-view="dashboard"><span class="bic">📊</span>Dash</div>
+  <div class="bnav-item" id="bnav-tenants" data-view="tenants"><span class="bic">👤</span>Tenants</div>
+  <div class="bnav-item" id="bnav-payments" data-view="payments"><span class="bic">💰</span>Income</div>
+  <div class="bnav-item" id="bnav-expenses" data-view="expenses"><span class="bic">📋</span>Expenses</div>
 </div>
 
 <div id="main">
   <div id="topbar">
-    <h1 id="page-title">Dashboard</h1>
+    <h1 id="page-title">Properties</h1>
     <div id="topbar-actions"></div>
   </div>
   <div id="content"></div>
@@ -232,11 +238,18 @@ const qs = (s, p = document) => p.querySelector(s);
 const qsa = (s, p = document) => p.querySelectorAll(s);
 
 // ── State ──────────────────────────────────────────────────────────────────────
-const KEY     = 'rental_tracker_v1';
+const KEY     = 'rental_tracker_v2';
 const CFG_KEY = 'rental_tracker_cfg';
-let S = { tenants: [], payments: [], expenses: [] };
+// S.properties = [{ id, name, address, tenants:[], payments:[], expenses:[] }]
+let S = { properties: [] };
+let currentPropId = null; // null = properties list view
+let view = 'dashboard';
 
-// JSONBin config — stored separately so it survives data clears
+const titles = { dashboard: 'Dashboard', tenants: 'Tenants', payments: 'Income', expenses: 'Expenses' };
+
+function currentProp() { return S.properties.find(p => p.id === currentPropId); }
+
+// ── JSONBin ────────────────────────────────────────────────────────────────────
 function getCfg() { try { return JSON.parse(localStorage.getItem(CFG_KEY)) || {}; } catch(e) { return {}; } }
 function saveCfg(cfg) { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); }
 function jsonbinHeaders() {
@@ -249,7 +262,7 @@ function save() {
   if (apiKey && binId) {
     fetch(`https://api.jsonbin.io/v3/b/${binId}`, { method: 'PUT', headers: jsonbinHeaders(), body: json }).catch(() => {});
   }
-  localStorage.setItem(KEY, json); // always keep local backup
+  localStorage.setItem(KEY, json);
 }
 
 async function load() {
@@ -257,15 +270,32 @@ async function load() {
   if (apiKey && binId) {
     try {
       const r = await fetch(`https://api.jsonbin.io/v3/b/${binId}/latest`, { headers: jsonbinHeaders() });
-      if (r.ok) { const d = await r.json(); S = d.record; return; }
+      if (r.ok) { const d = await r.json(); S = d.record; migrateData(); return; }
     } catch(e) {}
   }
-  try { const d = localStorage.getItem(KEY); if (d) S = JSON.parse(d); } catch(e) {}
+  try { const d = localStorage.getItem(KEY); if (d) { S = JSON.parse(d); migrateData(); } } catch(e) {}
 }
 
-function isConfigured() { const c = getCfg(); return c.hasOwnProperty('binId'); } // true once setup run (even if skipped)
+// Migrate old single-property data if needed
+function migrateData() {
+  if (!S.properties) S.properties = [];
+  // If old format had top-level tenants/payments/expenses, wrap in a property
+  if (S.tenants || S.payments || S.expenses) {
+    S.properties.push({
+      id: uid(), name: 'My Property', address: '',
+      tenants: S.tenants || [], payments: S.payments || [], expenses: S.expenses || []
+    });
+    delete S.tenants; delete S.payments; delete S.expenses;
+    save();
+  }
+}
+
+function isConfigured() { const c = getCfg(); return c.hasOwnProperty('binId'); }
 
 function showSetup() {
+  updateNavForMode('setup');
+  el('page-title').textContent = 'Connect Cloud Storage';
+  el('topbar-actions').innerHTML = '';
   el('content').innerHTML = `
 <div style="max-width:460px;margin:32px auto">
   <div class="card">
@@ -275,7 +305,7 @@ function showSetup() {
     <div style="background:var(--bg3);border-radius:8px;padding:14px;margin-bottom:18px;font-size:12px;color:var(--text2);line-height:2">
       <strong style="color:var(--text)">2-minute setup:</strong><br>
       1. Go to <a href="https://jsonbin.io" target="_blank" style="color:var(--blue)">jsonbin.io</a> → Sign up free<br>
-      2. Click <strong style="color:var(--text)">Create Bin</strong> → type <code style="color:var(--blue)">{}</code> → Save<br>
+      2. Click <strong style="color:var(--text)">Create Bin</strong> → paste <code style="color:var(--blue)">{"properties":[]}</code> → Save<br>
       3. Copy the <strong style="color:var(--text)">Bin ID</strong> from the URL<br>
       4. Account → <strong style="color:var(--text)">API Keys</strong> → copy your key<br>
       5. Paste both below ↓
@@ -302,11 +332,11 @@ async function testAndSaveSetup() {
     saveCfg({ apiKey, binId });
     toast('Connected!');
     await load();
-    render();
+    goProperties();
   } catch(e) { toast('Could not connect — check your key and Bin ID', 'error'); }
 }
 
-function skipSetup() { saveCfg({ apiKey: '', binId: '' }); render(); }
+function skipSetup() { saveCfg({ apiKey: '', binId: '' }); goProperties(); }
 
 // ── Toast ──────────────────────────────────────────────────────────────────────
 function toast(msg, type = 'success') {
@@ -330,66 +360,170 @@ function openModal(html, onSubmit) {
 function closeModal() { el('modal-overlay').classList.remove('open'); }
 el('modal-overlay').addEventListener('click', e => { if (e.target === el('modal-overlay')) closeModal(); });
 
-// ── Router ─────────────────────────────────────────────────────────────────────
-let view = 'dashboard';
-const titles = { dashboard: 'Dashboard', tenants: 'Tenants', payments: 'Income', expenses: 'Expenses' };
+// ── Navigation ─────────────────────────────────────────────────────────────────
+function updateNavForMode(mode) {
+  // mode: 'properties' | 'property' | 'setup'
+  const propItems = ['nav-dashboard','nav-tenants','nav-payments','nav-expenses'];
+  const bpropItems = ['bnav-dashboard','bnav-tenants','bnav-payments','bnav-expenses'];
+  propItems.forEach(id => { const e = el(id); if (e) e.style.opacity = mode === 'property' ? '1' : '0.3'; });
+  bpropItems.forEach(id => { const e = el(id); if (e) e.style.opacity = mode === 'property' ? '1' : '0.3'; });
+  el('nav-properties')?.classList.toggle('active', mode === 'properties');
+  el('bnav-properties')?.classList.toggle('active', mode === 'properties');
+}
+
+function goProperties() {
+  currentPropId = null;
+  view = 'dashboard';
+  updateNavForMode('properties');
+  el('page-title').textContent = 'Properties';
+  qsa('.nav-item[data-view], .bnav-item[data-view]').forEach(n => n.classList.remove('active'));
+  renderProperties();
+}
+
+function enterProperty(id) {
+  currentPropId = id;
+  view = 'dashboard';
+  updateNavForMode('property');
+  navigate('dashboard');
+}
 
 function navigate(v) {
+  if (!currentPropId) return;
   view = v;
-  el('page-title').textContent = titles[v] || v;
-  qsa('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === v));
-  qsa('.bnav-item').forEach(n => n.classList.toggle('active', n.dataset.view === v));
+  const prop = currentProp();
+  el('page-title').textContent = prop ? prop.name : titles[v] || v;
+  qsa('.nav-item[data-view]').forEach(n => n.classList.toggle('active', n.dataset.view === v));
+  qsa('.bnav-item[data-view]').forEach(n => n.classList.toggle('active', n.dataset.view === v));
+  el('nav-properties')?.classList.remove('active');
+  el('bnav-properties')?.classList.remove('active');
   render();
 }
-qsa('.nav-item').forEach(n => n.addEventListener('click', () => navigate(n.dataset.view)));
-qsa('.bnav-item').forEach(n => n.addEventListener('click', () => navigate(n.dataset.view)));
+
+// Wire up property-level nav items
+qsa('.nav-item[data-view]').forEach(n => n.addEventListener('click', () => { if (currentPropId) navigate(n.dataset.view); }));
+qsa('.bnav-item[data-view]').forEach(n => n.addEventListener('click', () => { if (currentPropId) navigate(n.dataset.view); }));
 
 function render() {
   ({ dashboard: renderDashboard, tenants: renderTenants, payments: renderPayments, expenses: renderExpenses }[view] || renderDashboard)();
 }
 
+// ── Properties List ────────────────────────────────────────────────────────────
+function renderProperties() {
+  el('topbar-actions').innerHTML = `<button class="btn btn-primary" onclick="openAddProperty()">+ Add Property</button>`;
+  const m = thisMonth();
+  el('content').innerHTML = `
+<div class="prop-grid" id="pgrid">
+  ${S.properties.length ? S.properties.map(p => propertyCard(p, m)).join('') : `
+    <div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text2)">
+      <div style="font-size:48px;margin-bottom:16px">🏘</div>
+      <p style="font-size:16px;margin-bottom:8px;color:var(--text)">No properties yet</p>
+      <p style="font-size:13px;margin-bottom:20px">Add your first rental property to get started.</p>
+      <button class="btn btn-primary" onclick="openAddProperty()">+ Add Property</button>
+    </div>`}
+</div>`;
+}
+
+function propertyCard(p, m) {
+  const mPays = p.payments.filter(x => x.date?.startsWith(m));
+  const mExps = p.expenses.filter(x => x.date?.startsWith(m));
+  const income = mPays.reduce((s, x) => s + x.amount, 0);
+  const expenses = mExps.reduce((s, x) => s + x.amount, 0);
+  const net = income - expenses;
+  const activeTenants = p.tenants.filter(t => t.active !== false).length;
+  return `<div class="pcard" onclick="enterProperty('${p.id}')">
+    <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:4px">
+      <div class="pcard-name">${p.name}</div>
+      <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openEditProperty('${p.id}')">⚙</button>
+    </div>
+    <div class="pcard-addr">${p.address || 'No address set'}</div>
+    <div class="pcard-stats">
+      <div class="pstat"><div class="pstat-label">Income</div><div class="pstat-value green">${nzd(income)}</div></div>
+      <div class="pstat"><div class="pstat-label">Expenses</div><div class="pstat-value red">${nzd(expenses)}</div></div>
+      <div class="pstat"><div class="pstat-label">Net</div><div class="pstat-value ${net >= 0 ? 'green' : 'red'}">${nzd(net)}</div></div>
+    </div>
+    <div class="pcard-footer">
+      <span>👤 ${activeTenants} active tenant${activeTenants !== 1 ? 's' : ''}</span>
+      <span style="color:var(--blue)">Open →</span>
+    </div>
+  </div>`;
+}
+
+function openAddProperty() {
+  openModal(`
+<div class="modal-title">Add Property <button class="btn btn-ghost btn-sm" data-close>✕</button></div>
+<form>
+  <div class="form-group"><label class="form-label">Property Name *</label><input class="form-input" name="name" required placeholder="e.g. Thorndon House"></div>
+  <div class="form-group"><label class="form-label">Address</label><input class="form-input" name="address" placeholder="e.g. 12 Main St, Wellington"></div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+    <button type="submit" class="btn btn-primary">Add Property</button>
+  </div>
+</form>`, fd => {
+    S.properties.push({ id: uid(), name: fd.get('name'), address: fd.get('address'), tenants: [], payments: [], expenses: [] });
+    save(); closeModal(); renderProperties(); toast('Property added');
+  });
+}
+
+function openEditProperty(id) {
+  const p = S.properties.find(x => x.id === id); if (!p) return;
+  openModal(`
+<div class="modal-title">Edit Property <button class="btn btn-ghost btn-sm" data-close>✕</button></div>
+<form>
+  <div class="form-group"><label class="form-label">Property Name *</label><input class="form-input" name="name" value="${p.name}" required></div>
+  <div class="form-group"><label class="form-label">Address</label><input class="form-input" name="address" value="${p.address || ''}"></div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-danger btn-sm" onclick="deleteProperty('${id}')">Delete Property</button>
+    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+    <button type="submit" class="btn btn-primary">Save</button>
+  </div>
+</form>`, fd => {
+    Object.assign(p, { name: fd.get('name'), address: fd.get('address') });
+    save(); closeModal(); renderProperties(); toast('Property updated');
+  });
+}
+
+function deleteProperty(id) {
+  if (!confirm('Delete this property and ALL its data? This cannot be undone.')) return;
+  S.properties = S.properties.filter(p => p.id !== id);
+  save(); closeModal(); renderProperties(); toast('Property deleted', 'info');
+}
+
 // ── Dashboard ──────────────────────────────────────────────────────────────────
 function renderDashboard() {
-  el('topbar-actions').innerHTML = '';
+  const prop = currentProp(); if (!prop) { goProperties(); return; }
+  el('topbar-actions').innerHTML = `<button class="btn btn-ghost btn-sm" onclick="goProperties()">← All Properties</button>`;
   const m = thisMonth();
-  const pays = S.payments;
-  const exps = S.expenses;
+  const pays = prop.payments;
+  const exps = prop.expenses;
 
-  // This month
   const mPays = pays.filter(p => p.date?.startsWith(m));
   const mExps = exps.filter(e => e.date?.startsWith(m));
   const mIncome = mPays.reduce((s, p) => s + p.amount, 0);
   const mExpenses = mExps.reduce((s, e) => s + e.amount, 0);
   const mProfit = mIncome - mExpenses;
 
-  // Year to date
   const year = new Date().getFullYear();
-  const ytdPays = pays.filter(p => p.date?.startsWith(year));
-  const ytdExps = exps.filter(e => e.date?.startsWith(year));
-  const ytdIncome = ytdPays.reduce((s, p) => s + p.amount, 0);
-  const ytdExpenses = ytdExps.reduce((s, e) => s + e.amount, 0);
+  const ytdIncome = pays.filter(p => p.date?.startsWith(year)).reduce((s, p) => s + p.amount, 0);
+  const ytdExpenses = exps.filter(e => e.date?.startsWith(year)).reduce((s, e) => s + e.amount, 0);
   const ytdProfit = ytdIncome - ytdExpenses;
 
-  // Expense breakdown this month by category
   const cats = {};
   mExps.forEach(e => { cats[e.category] = (cats[e.category] || 0) + e.amount; });
-
-  // Per-tenant income this month (expected ~4.33 weeks)
-  const activeTenants = S.tenants.filter(t => t.active !== false);
+  const activeTenants = prop.tenants.filter(t => t.active !== false);
 
   el('content').innerHTML = `
 <div class="metrics">
   <div class="metric"><div class="metric-label">Income — ${monthLabel(m)}</div><div class="metric-value green">${nzd(mIncome)}</div></div>
   <div class="metric"><div class="metric-label">Expenses — ${monthLabel(m)}</div><div class="metric-value red">${nzd(mExpenses)}</div></div>
-  <div class="metric"><div class="metric-label">Net Profit — ${monthLabel(m)}</div><div class="metric-value ${mProfit >= 0 ? 'green' : 'red'}">${nzd(mProfit)}</div></div>
+  <div class="metric"><div class="metric-label">Net — ${monthLabel(m)}</div><div class="metric-value ${mProfit >= 0 ? 'green' : 'red'}">${nzd(mProfit)}</div></div>
   <div class="metric"><div class="metric-label">Income — ${year} YTD</div><div class="metric-value blue">${nzd(ytdIncome)}</div></div>
   <div class="metric"><div class="metric-label">Expenses — ${year} YTD</div><div class="metric-value red">${nzd(ytdExpenses)}</div></div>
-  <div class="metric"><div class="metric-label">Net Profit — ${year} YTD</div><div class="metric-value ${ytdProfit >= 0 ? 'green' : 'red'}">${nzd(ytdProfit)}</div></div>
+  <div class="metric"><div class="metric-label">Net — ${year} YTD</div><div class="metric-value ${ytdProfit >= 0 ? 'green' : 'red'}">${nzd(ytdProfit)}</div></div>
 </div>
 
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px">
   <div class="card">
-    <div class="card-title">Tenants — Income ${monthLabel(m)}</div>
+    <div class="card-title">Tenants — ${monthLabel(m)}</div>
     ${activeTenants.length ? activeTenants.map(t => {
       const received = mPays.filter(p => p.tenantId === t.id).reduce((s, p) => s + p.amount, 0);
       const expected = t.weeklyRent * 4.33;
@@ -401,7 +535,7 @@ function renderDashboard() {
         </div>
         <div class="progress"><div class="progress-fill" style="width:${pct}%;background:${pct >= 100 ? 'var(--green)' : pct >= 60 ? 'var(--yellow)' : 'var(--red)'}"></div></div>
       </div>`;
-    }).join('') : '<p style="color:var(--text2);font-size:13px">No tenants added yet.</p>'}
+    }).join('') : '<p style="color:var(--text2);font-size:13px">No tenants yet. <span style="color:var(--blue);cursor:pointer" onclick="navigate(\'tenants\')">Add one →</span></p>'}
   </div>
 
   <div class="card">
@@ -421,29 +555,33 @@ function renderDashboard() {
     ${pays.slice(0, 5).length ? `<div class="tbl-wrap"><table>
       <tr><th>Date</th><th>Tenant</th><th>Amount</th></tr>
       ${pays.slice(0,5).map(p=>`<tr><td>${fmtDate(p.date)}</td><td>${p.tenantName||'—'}</td><td class="green" style="font-weight:600">${nzd(p.amount)}</td></tr>`).join('')}
-    </table></div>` : '<p style="color:var(--text2);font-size:13px">No payments logged yet.</p>'}
+    </table></div>` : '<p style="color:var(--text2);font-size:13px">No payments yet.</p>'}
   </div>
   <div class="card">
     <div class="card-title">Recent Expenses <button class="btn btn-ghost btn-sm" onclick="navigate('expenses')">View all</button></div>
     ${exps.slice(0, 5).length ? `<div class="tbl-wrap"><table>
       <tr><th>Date</th><th>Description</th><th>Amount</th></tr>
       ${exps.slice(0,5).map(e=>`<tr><td>${fmtDate(e.date)}</td><td>${e.description}</td><td class="red" style="font-weight:600">${nzd(e.amount)}</td></tr>`).join('')}
-    </table></div>` : '<p style="color:var(--text2);font-size:13px">No expenses logged yet.</p>'}
+    </table></div>` : '<p style="color:var(--text2);font-size:13px">No expenses yet.</p>'}
   </div>
 </div>`;
 }
 
 // ── Tenants ────────────────────────────────────────────────────────────────────
 function renderTenants() {
-  el('topbar-actions').innerHTML = `<button class="btn btn-primary" onclick="openAddTenant()">+ Add Tenant</button>`;
+  const prop = currentProp(); if (!prop) { goProperties(); return; }
+  el('topbar-actions').innerHTML = `
+    <button class="btn btn-ghost btn-sm" onclick="goProperties()">← All Properties</button>
+    <button class="btn btn-primary" onclick="openAddTenant()">+ Add Tenant</button>`;
   el('content').innerHTML = `
 <div class="tenant-grid" id="tgrid">
-  ${S.tenants.length ? S.tenants.map(tenantCard).join('') : '<p style="color:var(--text2)">No tenants yet. Add your first tenant.</p>'}
+  ${prop.tenants.length ? prop.tenants.map(tenantCard).join('') : '<p style="color:var(--text2)">No tenants yet. Add your first tenant.</p>'}
 </div>`;
 }
 
 function tenantCard(t) {
-  const totalPaid = S.payments.filter(p => p.tenantId === t.id).reduce((s, p) => s + p.amount, 0);
+  const prop = currentProp();
+  const totalPaid = prop.payments.filter(p => p.tenantId === t.id).reduce((s, p) => s + p.amount, 0);
   return `<div class="tcard">
     <div style="display:flex;justify-content:space-between;align-items:start">
       <div>
@@ -467,6 +605,7 @@ function tenantCard(t) {
 }
 
 function openAddTenant() {
+  const prop = currentProp(); if (!prop) return;
   openModal(`
 <div class="modal-title">Add Tenant <button class="btn btn-ghost btn-sm" data-close>✕</button></div>
 <form>
@@ -482,19 +621,20 @@ function openAddTenant() {
     <div class="form-group"><label class="form-label">Email</label><input class="form-input" name="email" type="email" placeholder="tenant@email.com"></div>
     <div class="form-group"><label class="form-label">Phone</label><input class="form-input" name="phone" placeholder="+64 21 000 0000"></div>
   </div>
-  <div class="form-group"><label class="form-label">Notes</label><textarea class="form-textarea" name="notes" placeholder="Any notes about this tenant..."></textarea></div>
+  <div class="form-group"><label class="form-label">Notes</label><textarea class="form-textarea" name="notes" placeholder="Any notes..."></textarea></div>
   <div class="modal-footer">
     <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
     <button type="submit" class="btn btn-primary">Add Tenant</button>
   </div>
 </form>`, fd => {
-    S.tenants.push({ id: uid(), name: fd.get('name'), room: fd.get('room'), weeklyRent: parseFloat(fd.get('weeklyRent')) || 0, startDate: fd.get('startDate'), email: fd.get('email'), phone: fd.get('phone'), notes: fd.get('notes'), active: true });
+    prop.tenants.push({ id: uid(), name: fd.get('name'), room: fd.get('room'), weeklyRent: parseFloat(fd.get('weeklyRent')) || 0, startDate: fd.get('startDate'), email: fd.get('email'), phone: fd.get('phone'), notes: fd.get('notes'), active: true });
     save(); closeModal(); render(); toast('Tenant added');
   });
 }
 
 function openEditTenant(id) {
-  const t = S.tenants.find(x => x.id === id); if (!t) return;
+  const prop = currentProp(); if (!prop) return;
+  const t = prop.tenants.find(x => x.id === id); if (!t) return;
   openModal(`
 <div class="modal-title">Edit Tenant <button class="btn btn-ghost btn-sm" data-close>✕</button></div>
 <form>
@@ -523,15 +663,17 @@ function openEditTenant(id) {
 }
 
 function deleteTenant(id) {
+  const prop = currentProp(); if (!prop) return;
   if (!confirm('Delete this tenant? Their payment history will remain.')) return;
-  S.tenants = S.tenants.filter(t => t.id !== id);
+  prop.tenants = prop.tenants.filter(t => t.id !== id);
   save(); closeModal(); render(); toast('Tenant removed', 'info');
 }
 
 function toggleActive(id) {
-  const t = S.tenants.find(x => x.id === id); if (!t) return;
+  const prop = currentProp(); if (!prop) return;
+  const t = prop.tenants.find(x => x.id === id); if (!t) return;
   t.active = t.active === false ? true : false;
-  save(); render(); toast(t.active ? 'Tenant activated' : 'Tenant deactivated', 'info');
+  save(); render(); toast(t.active ? 'Activated' : 'Deactivated', 'info');
 }
 
 function addPaymentForTenant(id) {
@@ -541,12 +683,13 @@ function addPaymentForTenant(id) {
 
 // ── Payments (Income) ──────────────────────────────────────────────────────────
 function renderPayments() {
+  const prop = currentProp(); if (!prop) { goProperties(); return; }
   el('topbar-actions').innerHTML = `
+    <button class="btn btn-ghost btn-sm" onclick="goProperties()">← All Properties</button>
     <button class="btn btn-secondary" onclick="exportCSV('payments')">⬇ CSV</button>
     <button class="btn btn-primary" onclick="openAddPayment()">+ Log Payment</button>`;
 
-  const months = [...new Set(S.payments.map(p => p.date?.slice(0,7)))].filter(Boolean).sort().reverse();
-
+  const months = [...new Set(prop.payments.map(p => p.date?.slice(0,7)))].filter(Boolean).sort().reverse();
   el('content').innerHTML = `
 <div class="filters">
   <select class="form-select" id="f-month" onchange="renderPaymentsTable()" style="min-width:160px">
@@ -555,7 +698,7 @@ function renderPayments() {
   </select>
   <select class="form-select" id="f-tenant" onchange="renderPaymentsTable()" style="min-width:160px">
     <option value="">All Tenants</option>
-    ${S.tenants.map(t => `<option value="${t.id}">${t.name} — Rm ${t.room}</option>`).join('')}
+    ${prop.tenants.map(t => `<option value="${t.id}">${t.name} — Rm ${t.room}</option>`).join('')}
   </select>
 </div>
 <div id="payments-body"></div>`;
@@ -563,9 +706,10 @@ function renderPayments() {
 }
 
 function renderPaymentsTable() {
+  const prop = currentProp(); if (!prop) return;
   const mf = el('f-month')?.value;
   const tf = el('f-tenant')?.value;
-  let rows = [...S.payments].sort((a, b) => b.date?.localeCompare(a.date));
+  let rows = [...prop.payments].sort((a, b) => b.date?.localeCompare(a.date));
   if (mf) rows = rows.filter(p => p.date?.startsWith(mf));
   if (tf) rows = rows.filter(p => p.tenantId === tf);
   const total = rows.reduce((s, p) => s + p.amount, 0);
@@ -582,7 +726,7 @@ function renderPaymentsTable() {
     <td><span class="badge badge-gray">${methodLabel(p.method)}</span></td>
     <td style="color:var(--text2);font-size:12px">${p.note || '—'}</td>
     <td><button class="btn btn-ghost btn-sm" onclick="editPayment('${p.id}')">Edit</button> <button class="btn btn-ghost btn-sm" onclick="deletePayment('${p.id}')">✕</button></td>
-  </tr>`).join('') : `<tr><td colspan="7" class="empty-row">No payments yet. Click "+ Log Payment" to add one.</td></tr>`}
+  </tr>`).join('') : `<tr><td colspan="7" class="empty-row">No payments yet.</td></tr>`}
   </tbody>
 </table></div>`;
 }
@@ -590,6 +734,7 @@ function renderPaymentsTable() {
 const methodLabel = m => ({ bank_transfer: 'Bank', cash: 'Cash', online: 'Online', other: 'Other' }[m] || m || '—');
 
 function openAddPayment(presetTenantId) {
+  const prop = currentProp(); if (!prop) return;
   openModal(`
 <div class="modal-title">Log Payment <button class="btn btn-ghost btn-sm" data-close>✕</button></div>
 <form>
@@ -597,13 +742,13 @@ function openAddPayment(presetTenantId) {
     <div class="form-group"><label class="form-label">Tenant *</label>
       <select class="form-select" name="tenantId" required onchange="prefillAmount(this)">
         <option value="">Select tenant...</option>
-        ${S.tenants.filter(t => t.active !== false).map(t => `<option value="${t.id}" data-rent="${t.weeklyRent}" ${t.id === presetTenantId ? 'selected' : ''}>${t.name} — Rm ${t.room} (${nzd(t.weeklyRent)}/wk)</option>`).join('')}
+        ${prop.tenants.filter(t => t.active !== false).map(t => `<option value="${t.id}" data-rent="${t.weeklyRent}" ${t.id === presetTenantId ? 'selected' : ''}>${t.name} — Rm ${t.room} (${nzd(t.weeklyRent)}/wk)</option>`).join('')}
         <option value="other">Other / One-off</option>
       </select>
     </div>
     <div class="form-group"><label class="form-label">Amount (NZD) *</label>
       <input class="form-input" name="amount" id="pay-amt" type="number" min="0" step="0.01" required placeholder="Auto-fills from weekly rent"
-        value="${presetTenantId ? (S.tenants.find(t => t.id === presetTenantId)?.weeklyRent || '') : ''}">
+        value="${presetTenantId ? (prop.tenants.find(t => t.id === presetTenantId)?.weeklyRent || '') : ''}">
     </div>
   </div>
   <div class="form-row">
@@ -624,8 +769,8 @@ function openAddPayment(presetTenantId) {
   </div>
 </form>`, fd => {
     const tid = fd.get('tenantId');
-    const tenant = S.tenants.find(t => t.id === tid);
-    S.payments.unshift({ id: uid(), tenantId: tenant?.id || null, tenantName: tenant?.name || 'Other', room: tenant?.room || '—', amount: parseFloat(fd.get('amount')) || 0, date: fd.get('date'), method: fd.get('method'), note: fd.get('note') });
+    const tenant = prop.tenants.find(t => t.id === tid);
+    prop.payments.unshift({ id: uid(), tenantId: tenant?.id || null, tenantName: tenant?.name || 'Other', room: tenant?.room || '—', amount: parseFloat(fd.get('amount')) || 0, date: fd.get('date'), method: fd.get('method'), note: fd.get('note') });
     save(); closeModal(); render(); toast('Payment logged');
   });
 }
@@ -637,7 +782,8 @@ function prefillAmount(sel) {
 }
 
 function editPayment(id) {
-  const p = S.payments.find(x => x.id === id); if (!p) return;
+  const prop = currentProp(); if (!prop) return;
+  const p = prop.payments.find(x => x.id === id); if (!p) return;
   openModal(`
 <div class="modal-title">Edit Payment <button class="btn btn-ghost btn-sm" data-close>✕</button></div>
 <form>
@@ -645,7 +791,7 @@ function editPayment(id) {
     <div class="form-group"><label class="form-label">Tenant</label>
       <select class="form-select" name="tenantId">
         <option value="">Select...</option>
-        ${S.tenants.map(t => `<option value="${t.id}" ${t.id === p.tenantId ? 'selected' : ''}>${t.name} — Rm ${t.room}</option>`).join('')}
+        ${prop.tenants.map(t => `<option value="${t.id}" ${t.id === p.tenantId ? 'selected' : ''}>${t.name} — Rm ${t.room}</option>`).join('')}
         <option value="other" ${!p.tenantId ? 'selected' : ''}>Other</option>
       </select>
     </div>
@@ -669,15 +815,16 @@ function editPayment(id) {
   </div>
 </form>`, fd => {
     const tid = fd.get('tenantId');
-    const tenant = S.tenants.find(t => t.id === tid);
+    const tenant = prop.tenants.find(t => t.id === tid);
     Object.assign(p, { tenantId: tenant?.id || null, tenantName: tenant?.name || 'Other', room: tenant?.room || '—', amount: parseFloat(fd.get('amount')) || 0, date: fd.get('date'), method: fd.get('method'), note: fd.get('note') });
     save(); closeModal(); render(); toast('Payment updated');
   });
 }
 
 function deletePayment(id) {
+  const prop = currentProp(); if (!prop) return;
   if (!confirm('Delete this payment?')) return;
-  S.payments = S.payments.filter(p => p.id !== id);
+  prop.payments = prop.payments.filter(p => p.id !== id);
   save(); render(); toast('Deleted', 'info');
 }
 
@@ -685,12 +832,13 @@ function deletePayment(id) {
 const CATEGORIES = ['mortgage', 'rates', 'insurance', 'maintenance', 'power', 'internet', 'water', 'other'];
 
 function renderExpenses() {
+  const prop = currentProp(); if (!prop) { goProperties(); return; }
   el('topbar-actions').innerHTML = `
+    <button class="btn btn-ghost btn-sm" onclick="goProperties()">← All Properties</button>
     <button class="btn btn-secondary" onclick="exportCSV('expenses')">⬇ CSV</button>
     <button class="btn btn-primary" onclick="openAddExpense()">+ Add Expense</button>`;
 
-  const months = [...new Set(S.expenses.map(e => e.date?.slice(0,7)))].filter(Boolean).sort().reverse();
-
+  const months = [...new Set(prop.expenses.map(e => e.date?.slice(0,7)))].filter(Boolean).sort().reverse();
   el('content').innerHTML = `
 <div class="filters">
   <select class="form-select" id="ef-month" onchange="renderExpensesTable()" style="min-width:160px">
@@ -707,17 +855,15 @@ function renderExpenses() {
 }
 
 function renderExpensesTable() {
+  const prop = currentProp(); if (!prop) return;
   const mf = el('ef-month')?.value;
   const cf = el('ef-cat')?.value;
-  let rows = [...S.expenses].sort((a, b) => b.date?.localeCompare(a.date));
+  let rows = [...prop.expenses].sort((a, b) => b.date?.localeCompare(a.date));
   if (mf) rows = rows.filter(e => e.date?.startsWith(mf));
   if (cf) rows = rows.filter(e => e.category === cf);
   const total = rows.reduce((s, e) => s + e.amount, 0);
-
-  // Category totals for this filtered view
   const cats = {};
   rows.forEach(e => { cats[e.category] = (cats[e.category] || 0) + e.amount; });
-
   const b = el('expenses-body'); if (!b) return;
   b.innerHTML = `
 ${Object.keys(cats).length > 1 ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
@@ -732,12 +878,13 @@ ${Object.keys(cats).length > 1 ? `<div style="display:flex;gap:10px;flex-wrap:wr
     <td>${e.description}</td>
     <td style="color:var(--red);font-weight:700">${nzd(e.amount)}</td>
     <td><button class="btn btn-ghost btn-sm" onclick="editExpense('${e.id}')">Edit</button> <button class="btn btn-ghost btn-sm" onclick="deleteExpense('${e.id}')">✕</button></td>
-  </tr>`).join('') : `<tr><td colspan="5" class="empty-row">No expenses yet. Click "+ Add Expense" to add one.</td></tr>`}
+  </tr>`).join('') : `<tr><td colspan="5" class="empty-row">No expenses yet.</td></tr>`}
   </tbody>
 </table></div>`;
 }
 
 function openAddExpense(existing) {
+  const prop = currentProp(); if (!prop) return;
   const e = existing || {};
   openModal(`
 <div class="modal-title">${existing ? 'Edit Expense' : 'Add Expense'} <button class="btn btn-ghost btn-sm" data-close>✕</button></div>
@@ -759,28 +906,33 @@ function openAddExpense(existing) {
 </form>`, fd => {
     const data = { category: fd.get('category'), amount: parseFloat(fd.get('amount')) || 0, description: fd.get('description'), date: fd.get('date') };
     if (existing) { Object.assign(existing, data); }
-    else { S.expenses.unshift({ id: uid(), ...data }); }
+    else { prop.expenses.unshift({ id: uid(), ...data }); }
     save(); closeModal(); render(); toast(existing ? 'Expense updated' : 'Expense added');
   });
 }
 
-function editExpense(id) { const e = S.expenses.find(x => x.id === id); if (e) openAddExpense(e); }
+function editExpense(id) {
+  const prop = currentProp(); if (!prop) return;
+  const e = prop.expenses.find(x => x.id === id); if (e) openAddExpense(e);
+}
 
 function deleteExpense(id) {
+  const prop = currentProp(); if (!prop) return;
   if (!confirm('Delete this expense?')) return;
-  S.expenses = S.expenses.filter(e => e.id !== id);
+  prop.expenses = prop.expenses.filter(e => e.id !== id);
   save(); render(); toast('Deleted', 'info');
 }
 
 // ── CSV Export ─────────────────────────────────────────────────────────────────
 function exportCSV(type) {
+  const prop = currentProp(); if (!prop) return;
   let rows, filename;
   if (type === 'payments') {
-    rows = [['Date', 'Tenant', 'Room', 'Amount', 'Method', 'Note'], ...S.payments.map(p => [p.date, p.tenantName, p.room, p.amount, p.method, p.note || ''])];
-    filename = 'income.csv';
+    rows = [['Date','Tenant','Room','Amount','Method','Note'], ...prop.payments.map(p => [p.date, p.tenantName, p.room, p.amount, p.method, p.note || ''])];
+    filename = `${prop.name}-income.csv`;
   } else {
-    rows = [['Date', 'Category', 'Description', 'Amount'], ...S.expenses.map(e => [e.date, e.category, e.description, e.amount])];
-    filename = 'expenses.csv';
+    rows = [['Date','Category','Description','Amount'], ...prop.expenses.map(e => [e.date, e.category, e.description, e.amount])];
+    filename = `${prop.name}-expenses.csv`;
   }
   const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
   const a = document.createElement('a');
@@ -793,7 +945,7 @@ function exportCSV(type) {
 (async () => {
   if (!isConfigured()) { showSetup(); return; }
   await load();
-  render();
+  goProperties();
 })();
 </script>
 </body>
