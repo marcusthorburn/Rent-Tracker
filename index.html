@@ -424,8 +424,9 @@ function renderProperties() {
 }
 
 function propertyCard(p, m) {
-  const mPays = p.payments.filter(x => x.date?.startsWith(m));
-  const mExps = p.expenses.filter(x => x.date?.startsWith(m));
+  const t = today();
+  const mPays = p.payments.filter(x => x.date?.startsWith(m) && x.date <= t);
+  const mExps = p.expenses.filter(x => x.date?.startsWith(m) && x.date <= t);
   const income = mPays.reduce((s, x) => s + x.amount, 0);
   const expenses = mExps.reduce((s, x) => s + x.amount, 0);
   const net = income - expenses;
@@ -503,8 +504,8 @@ function renderDashboard() {
   const mProfit = mIncome - mExpenses;
 
   const year = new Date().getFullYear();
-  const ytdIncome = pays.filter(p => p.date?.startsWith(year)).reduce((s, p) => s + p.amount, 0);
-  const ytdExpenses = exps.filter(e => e.date?.startsWith(year)).reduce((s, e) => s + e.amount, 0);
+  const ytdIncome = pays.filter(p => p.date?.startsWith(year) && p.date <= today()).reduce((s, p) => s + p.amount, 0);
+  const ytdExpenses = exps.filter(e => e.date?.startsWith(year) && e.date <= today()).reduce((s, e) => s + e.amount, 0);
   const ytdProfit = ytdIncome - ytdExpenses;
 
   const cats = {};
